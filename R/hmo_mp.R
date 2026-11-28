@@ -1,12 +1,16 @@
-#' @title Motif discovery using Matrix Profile
+#' @title Motif discovery using Matrix Profile (Keogh++ STOMP)
 #' @description
-#' Discovers repeated subsequences (motifs) using Matrix Profile methods as
-#' implemented in the `tsmp` package <doi:10.32614/RJ-2020-021>.
+#' Discovers repeated subsequences (motifs) using the canonical Keogh Matrix
+#' Profile (STOMP) with optional Flatness Annotation Vector (Dau & Keogh 2017,
+#' Matrix Profile V) to suppress trivial low-variance segments. Self-contained
+#' native implementation shared across the DAL stack.
 #'
-#' @param mode Character. Algorithm: one of "stomp", "stamp", "simple",
-#'   "mstomp", "scrimp", "valmod", "pmp".
-#' @param w Integer. Subsequence window size.
-#' @param qtd Integer. Minimum number of occurrences to classify as a motif.
+#' @param w Integer. Subsequence window size (must be >= 4).
+#' @param qtd Integer. Minimum number of occurrences to classify a motif group (>= 2).
+#' @param n_motifs Integer. Maximum number of motif groups to extract (default 1).
+#' @param n_neighbors Integer. Maximum extra occurrences gathered per motif group (default 10).
+#' @param radius Numeric. Radius multiplier around the motif pair distance (default 3).
+#' @param annotation Logical. Apply Flatness Annotation Vector (Dau & Keogh 2017) when TRUE.
 #' @return `hmo_mp` object.
 #'
 #' @examples
@@ -20,7 +24,7 @@
 #' head(dataset)
 #'
 #' # Configure motif discovery via Matrix Profile
-#' model <- hmo_mp("stamp", 4, 3)
+#' model <- hmo_mp(w = 4, qtd = 3)
 #'
 #' # Fit the model
 #' model <- fit(model, dataset$serie)
@@ -32,56 +36,94 @@
 #' print(detection[(detection$event),])
 #'
 #' @references
-#' - Yeh CCM, et al. (2016). Matrix Profile I/II: All-pairs similarity joins and scalable
-#'   time series motifs/discord discovery. IEEE ICDM.
-#' - Tavenard R, et al. tsmp: The Matrix Profile in R. The R Journal (2020). doi:10.32614/RJ-2020-021
+#' - Yeh CCM, Zhu Y, Ulanova L, Begum N, Ding Y, Dau HA, Silva DF, Mueen A,
+#'   Keogh E (2016). Matrix Profile I: All Pairs Similarity Joins for Time
+#'   Series. IEEE ICDM 2016. doi:10.1109/ICDM.2016.0179
+#' - Zhu Y, Zimmerman Z, Senobari NS, Yeh CCM, Funning G, Mueen A, Brisk P,
+#'   Keogh E (2016). Matrix Profile II: STOMP. IEEE ICDM 2016.
+#'   doi:10.1109/ICDM.2016.0085
+#' - Dau HA, Keogh E (2017). Matrix Profile V: A Generic Technique to
+#'   Incorporate Domain Knowledge into Motif Discovery. ACM SIGKDD 2017.
+#'   doi:10.1145/3097983.3097993
 #'
 #'@export
-hmo_mp <- function(mode = "stamp", w, qtd) {
+hmo_mp <- function(w = 4, qtd = 2, n_motifs = 1, n_neighbors = 10, radius = 3, annotation = TRUE) {
   obj <- harbinger()
-  obj$mode <- mode #"stamp", "stomp", "scrimp"
   obj$w <- w
   obj$qtd <- qtd
+  obj$n_motifs <- n_motifs
+  obj$n_neighbors <- n_neighbors
+  obj$radius <- radius
+  obj$annotation <- annotation
   class(obj) <- append("hmo_mp", class(obj))
   return(obj)
 }
 
-#'@importFrom tsmp tsmp
-#'@importFrom tsmp find_motif
 #'@exportS3Method detect hmo_mp
 detect.hmo_mp <- function(obj, serie, ...) {
-  # Validate input
-  if(is.null(serie)) stop("No data was provided for computation", call. = FALSE)
+  if (is.null(serie)) stop("No data was provided for computation", call. = FALSE)
+  if (!(is.numeric(obj$w) && obj$w >= 4)) stop("Window size must be at least 4", call. = FALSE)
+  if (!(is.numeric(obj$qtd) && obj$qtd >= 2)) stop("qtd must be at least 2", call. = FALSE)
 
   n <- length(serie)
   non_na <- which(!is.na(serie))
+  clean <- as.numeric(stats::na.omit(serie))
+  if (length(clean) < obj$w) stop("Series length after removing NAs must be at least w", call. = FALSE)
 
-  # Omit NAs for algorithm run
-  serie <- stats::na.omit(serie)
+  res_mp <- .har_mp_stomp(clean, as.integer(obj$w))
+  mp <- res_mp$mp
+  mpi <- res_mp$mpi
+  e_zone <- res_mp$e_zone
+  av <- .har_mp_flatness_av(clean, as.integer(obj$w))
 
-  if(is.null(serie)) stop("No data was provided for computation", call. = FALSE)
-  if(!(is.numeric(obj$w)&&(obj$w >=4))) stop("Window size must be at least 4", call. = FALSE)
-  if(!(is.numeric(obj$qtd)&&(obj$qtd >=3))) stop("the number of selected motifs must be greater than 3", call. = FALSE)
+  mp_size <- length(mp)
+  finite_mp <- mp[is.finite(mp)]
+  max_mp <- if (length(finite_mp) > 0L) max(finite_mp) else 0
+  cmp <- if (isTRUE(obj$annotation)) mp + (1 - av) * max_mp else mp
 
-  # Compute Matrix Profile and extract motif sets
-  motifs <- tsmp::tsmp(serie, window_size = obj$w, mode = obj$mode)
-  motifs <- tsmp::find_motif(motifs, qtd = obj$qtd)
+  groups <- list()
+  max_attempts <- max(as.integer(obj$n_motifs) * 4L, as.integer(obj$n_motifs))
+  for (attempt in seq_len(max_attempts)) {
+    if (length(groups) >= obj$n_motifs) break
+    valid <- is.finite(cmp) & !is.na(mpi) & is.finite(cmp[pmax(1L, pmin(mp_size, ifelse(is.na(mpi), 1L, mpi)))])
+    if (!any(valid)) break
 
-  outliers <- data.frame(event = rep(FALSE, length(serie)), seq = rep(NA, length(serie)))
-  for (i in 1:length(motifs$motif$motif_idx)) {
-    mot <- motifs$motif$motif_idx[[i]]
-    mot <- c(mot, motifs$motif$motif_neighbor[[i]])
+    cand <- ifelse(valid, cmp, Inf)
+    min_idx <- which.min(cand)
+    pair_idx <- mpi[min_idx]
+    motif_dist <- mp[min_idx]
+    pair <- sort(c(min_idx, pair_idx))
+
+    dp <- .har_mp_mass(clean, min_idx, as.integer(obj$w), res_mp$stats)
+    dist_limit <- max(motif_dist * obj$radius, 1e-6)
+    dp[dp > dist_limit] <- Inf
+    for (anchor in pair) {
+      dp[max(1L, anchor - e_zone):min(mp_size, anchor + e_zone)] <- Inf
+    }
+
+    neighbors <- .har_mp_greedy_neighbors(dp, e_zone, as.integer(obj$n_neighbors))
+    group <- c(pair, neighbors)
+
+    for (pos in group) {
+      cmp[max(1L, pos - e_zone):min(mp_size, pos + e_zone)] <- Inf
+    }
+
+    if (length(group) >= obj$qtd) {
+      groups[[length(groups) + 1L]] <- group
+    }
+  }
+
+  outliers <- data.frame(event = rep(FALSE, length(clean)), seq = rep(NA_character_, length(clean)))
+  for (i in seq_along(groups)) {
+    mot <- groups[[i]]
     outliers$event[mot] <- TRUE
     outliers$seq[mot] <- as.character(i)
   }
 
-  # Assemble detection table and restore to original indexing
-  detection <- data.frame(idx=1:n, event = FALSE, type="", seq=NA, seqlen = NA)
+  detection <- data.frame(idx = 1:n, event = FALSE, type = "", seq = NA_character_, seqlen = NA_integer_)
   detection$event[non_na] <- outliers$event
-  detection$type[detection$event[non_na]] <- "motif"
+  detection$type[detection$event] <- "motif"
   detection$seq[non_na] <- outliers$seq
-  detection$seqlen[detection$event] <- obj$w
+  detection$seqlen[detection$event] <- as.integer(obj$w)
   return(detection)
 }
-
-
