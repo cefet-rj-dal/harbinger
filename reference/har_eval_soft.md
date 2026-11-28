@@ -60,15 +60,15 @@ detection <- detect(model, dataset$serie)
 # Show detected events
 print(detection[(detection$event),])
 #>    idx event        type
-#> 52  52  TRUE changepoint
+#> 50  50  TRUE changepoint
 
 # Evaluate detections (SoftED)
 evaluation <- evaluate(har_eval_soft(), detection$event, dataset$event)
 print(evaluation$confMatrix)
 #>           event      
 #> detection TRUE  FALSE
-#> TRUE      0.87  0.13 
-#> FALSE     0.13  99.87
+#> TRUE      1     0    
+#> FALSE     0     100  
 
 # Plot the results
 grf <- har_plot(model, dataset$serie, detection, dataset$event)

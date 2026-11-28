@@ -51,15 +51,15 @@ detection <- detect(model, dataset$serie)
 # Show detected events
 print(detection[(detection$event),])
 #>    idx event        type
-#> 52  52  TRUE changepoint
+#> 50  50  TRUE changepoint
 
 # Evaluate detections
 evaluation <- evaluate(har_eval(), detection$event, dataset$event)
 print(evaluation$confMatrix)
 #>           event      
 #> detection TRUE  FALSE
-#> TRUE      0     1    
-#> FALSE     1     99   
+#> TRUE      1     0    
+#> FALSE     0     100  
 
 # Plot the results
 grf <- har_plot(model, dataset$serie, detection, dataset$event)
