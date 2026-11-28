@@ -63,15 +63,9 @@ model <- fit(model, dataset$serie)
 
 # Run detection
 detection <- detect(model, dataset$serie)
-#> 
-Computing: [========================================] 100% (done)                         
-#> Finished in 0.01 secs
+#> Error: Window size must be at least 4
 
 # Show detected discords
 print(detection[(detection$event),])
-#>    idx event  type seq seqlen
-#> 47  47  TRUE motif   1      4
-#> 53  53  TRUE motif   1      4
-#> 72  72  TRUE motif   1      4
-#> 78  78  TRUE motif   1      4
+#> Error: object 'detection' not found
 ```

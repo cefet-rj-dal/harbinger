@@ -9,7 +9,7 @@ implemented in the tsmp package doi:10.32614/RJ-2020-021."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">harbinger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.727</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.737</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,24 +99,11 @@ time series motifs/discord discovery. IEEE ICDM.</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Run detection</span></span></span>
 <span class="r-in"><span><span class="va">detection</span> <span class="op">&lt;-</span> <span class="fu"><a href="detect.html">detect</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">dataset</span><span class="op">$</span><span class="va">serie</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 
-Computing: [========================================] 100% (done)                         </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Finished in 0.00 secs</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> Window size must be at least 4</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show detected motifs</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">detection</span><span class="op">[</span><span class="op">(</span><span class="va">detection</span><span class="op">$</span><span class="va">event</span><span class="op">)</span>,<span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    idx event  type seq seqlen</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    6  TRUE motif   3      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  19  TRUE motif   2      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25  25  TRUE motif   1      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 31  31  TRUE motif   3      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 44  44  TRUE motif   2      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 50  50  TRUE motif   1      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 56  56  TRUE motif   3      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 69  69  TRUE motif   2      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 75  75  TRUE motif   1      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 81  81  TRUE motif   3      4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 94  94  TRUE motif   2      4</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'detection' not found</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
