@@ -45,7 +45,6 @@ hcp_binseg <- function(Q = 2) {
   return(obj)
 }
 
-#' @importFrom changepoint cpt.meanvar
 #' @exportS3Method detect hcp_binseg
 detect.hcp_binseg <- function(obj, serie, ...) {
   # Validate input
@@ -54,14 +53,13 @@ detect.hcp_binseg <- function(obj, serie, ...) {
   # Normalize indexing and omit NAs
   obj <- obj$har_store_refs(obj, serie)
 
-  # Perform change point detection using Binary Segmentation
-  cpt_result <- cpt.meanvar(obj$serie, method = "BinSeg", Q = obj$Q)
+  # Perform change point detection using native Binary Segmentation
+  bkps <- .har_cpt_binseg(obj$serie, Q = obj$Q, cost = "meanvar", min_size = 2L)
 
   # Convert breakpoints to boolean vector
   cp <- rep(FALSE, length(obj$serie))
-  n <- length(cpt_result@cpts)
-  if (n > 1)
-    cp[cpt_result@cpts[1:(n-1)]] <- TRUE
+  if (length(bkps) > 0L)
+    cp[bkps] <- TRUE
 
   # Restore to original indexing
   detection <- obj$har_restore_refs(obj, change_points = cp)

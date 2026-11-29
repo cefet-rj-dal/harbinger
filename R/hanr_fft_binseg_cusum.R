@@ -52,17 +52,14 @@ hanr_fft_binseg_cusum <- function() {
 
 #'@importFrom stats fft
 #'@importFrom stats sd
-#'@importFrom changepoint cpt.mean
-#'@importFrom changepoint cpts
 #'@exportS3Method detect hanr_fft_binseg_cusum
 detect.hanr_fft_binseg_cusum <- function(obj, serie, ...) {
   compute_cut_index <- function(freqs) {
     cusum_valores <- cumsum(freqs)
-    resultado_cpt <- changepoint::cpt.mean(cusum_valores, method="BinSeg")
-    i <- length(changepoint::cpts(resultado_cpt))
-    cutindex <- changepoint::cpts(resultado_cpt)[i]
-
-    return(cutindex)
+    k <- length(cusum_valores)
+    cpts <- .har_cpt_binseg(cusum_valores, Q = 5L, cost = "mean", min_size = 1L, penalty = 3.0 * log(max(k, 2L)))
+    if (length(cpts) == 0L) return(1L)
+    cpts[length(cpts)]
   }
 
   # Validate input

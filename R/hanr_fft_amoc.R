@@ -47,16 +47,12 @@ hanr_fft_amoc <- function() {
 
 #'@importFrom stats fft
 #'@importFrom stats sd
-#'@importFrom changepoint cpt.mean
-#'@importFrom changepoint cpts
 #'@exportS3Method detect hanr_fft_amoc
 detect.hanr_fft_amoc <- function(obj, serie, ...) {
   compute_cut_index <- function(freqs) {
-    resultado_cpt <- changepoint::cpt.mean(freqs, method="AMOC")
-    i <- length(changepoint::cpts(resultado_cpt))
-    cutindex <- changepoint::cpts(resultado_cpt)[i]
-
-    return(cutindex)
+    cpts <- .har_cpt_amoc(freqs, cost = "mean", min_size = 1L)
+    if (length(cpts) == 0L) return(1L)
+    cpts[length(cpts)]
   }
 
   # Validate input
