@@ -7,9 +7,8 @@
 hanr_arima(auto = "aicc", max_order = 12, cv_folds = 2, horizon = NULL)
 }
 \arguments{
-\item{auto}{Order selector forwarded to \code{\link[tspredit:fit_arima]{tspredit::fit_arima()}}: \code{"aicc"}
-(default, compact AICc search) or \code{"cv"} (the heavier ARIMA++ rolling-origin
-cross-validated selector, tuned for forecasting).}
+\item{auto}{Order selector forwarded when \code{tspredit::fit_arima()} is available:
+\code{"aicc"} (default, compact AICc search) or \code{"cv"} (rolling-origin CV).}
 
 \item{max_order}{Cap for the ACF/PACF-driven candidate lags (ARIMA++ \code{"cv"}).}
 
@@ -25,12 +24,9 @@ Fits an ARIMA model to the series and flags observations with large model
 residuals as anomalies.
 }
 \details{
-This is the backport of the Python \code{pyharbinger::HanrArima} releitura. Instead
-of \code{forecast::auto.arima}, the ARIMA order is selected by the DAL ARIMA
-auto-selector \code{\link[tspredit:fit_arima]{tspredit::fit_arima()}} -- the native (base \code{stats::arima})
-replacement for \code{auto.arima} -- so \code{harbinger} no longer depends on the
-\code{forecast} package. \code{auto = "aicc"} (default) is a compact AICc search; the
-detector flags points whose in-sample ARIMA residual is unusually large.
+Fits an automatic ARIMA model via \code{tspredit} (\code{fit_arima()} when exported,
+otherwise \code{ts_arima()}) and flags points whose in-sample ARIMA residual is
+unusually large.
 
 The first \code{sw_size = max(p, d + 1, q)} residuals are a warm-up window: they are
 neutralised \strong{before} the outlier statistics (not only masked afterwards), so a

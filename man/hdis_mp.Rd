@@ -2,37 +2,41 @@
 % Please edit documentation in R/hdis_mp.R
 \name{hdis_mp}
 \alias{hdis_mp}
-\title{Discord discovery using Matrix Profile}
+\title{Discord discovery using Matrix Profile (Keogh++ STOMP)}
 \usage{
-hdis_mp(mode = "stamp", w, qtd)
+hdis_mp(w = 4, qtd = NULL, annotation = TRUE)
 }
 \arguments{
-\item{mode}{Character. Algorithm: one of "stomp", "stamp", "simple",
-"mstomp", "scrimp", "valmod", "pmp".}
+\item{w}{Integer. Subsequence window size (must be >= 4).}
 
-\item{w}{Integer. Subsequence window size.}
+\item{qtd}{Integer or NULL. Number of top discords to return (Keogh Top-K),
+or \code{NULL} (default) for adaptive statistical thresholding.}
 
-\item{qtd}{Integer. Number of discords to return (>= 3 recommended).}
+\item{annotation}{Logical. Weight the Matrix Profile by the Complexity
+Annotation Vector (Dau & Keogh 2017) when TRUE.}
 }
 \value{
 \code{hdis_mp} object.
 }
 \description{
-Discovers rare, dissimilar subsequences (discords) using Matrix Profile as
-implemented in the \code{tsmp} package \url{doi:10.32614/RJ-2020-021}.
+Discovers unusual subsequences (discords) as local maxima of the canonical
+Keogh Matrix Profile (STOMP) separated by the exclusion zone \code{round(w / 2)},
+enhanced with the Complexity Annotation Vector (Batista & Keogh 2014;
+Dau & Keogh 2017) and adaptive statistical thresholding via \code{har_outliers}
+when \code{qtd = NULL} (or Keogh Top-K discords when \code{qtd = k}).
 }
 \examples{
 library(daltoolbox)
 
-# Load motif/discord example data
-data(examples_motifs)
+# Load anomaly example data
+data(examples_anomalies)
 
-# Use a simple sequence example
-dataset <- examples_motifs$simple
+# Use a simple example
+dataset <- examples_anomalies$simple
 head(dataset)
 
 # Configure discord discovery via Matrix Profile
-model <- hdis_mp("stamp", 4, 3)
+model <- hdis_mp(w = 10)
 
 # Fit the model
 model <- fit(model, dataset$serie)
@@ -46,8 +50,18 @@ print(detection[(detection$event),])
 }
 \references{
 \itemize{
-\item Yeh CCM, et al. (2016). Matrix Profile I/II: All-pairs similarity joins and scalable
-time series motifs/discord discovery. IEEE ICDM.
-\item Tavenard R, et al. tsmp: The Matrix Profile in R. The R Journal (2020). doi:10.32614/RJ-2020-021
+\item Keogh E, Lin J, Fu A (2005). HOT SAX: Efficiently Finding the Most Unusual
+Time Series Subsequence. IEEE ICDM 2005. doi:10.1109/ICDM.2005.79
+\item Batista GEAPA, Keogh EJ, Tataw OM, de Souza VMA (2014). CID: an efficient
+complexity-invariant distance for time series. DMKD 28(3):634-669.
+\item Yeh CCM, Zhu Y, Ulanova L, Begum N, Ding Y, Dau HA, Silva DF, Mueen A,
+Keogh E (2016). Matrix Profile I: All Pairs Similarity Joins for Time
+Series. IEEE ICDM 2016. doi:10.1109/ICDM.2016.0179
+\item Zhu Y, Zimmerman Z, Senobari NS, Yeh CCM, Funning G, Mueen A, Brisk P,
+Keogh E (2016). Matrix Profile II: STOMP. IEEE ICDM 2016.
+doi:10.1109/ICDM.2016.0085
+\item Dau HA, Keogh E (2017). Matrix Profile V: A Generic Technique to
+Incorporate Domain Knowledge into Motif Discovery. ACM SIGKDD 2017.
+doi:10.1145/3097983.3097993
 }
 }

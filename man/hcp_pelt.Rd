@@ -10,9 +10,8 @@ hcp_pelt()
 \code{hcp_pelt} object.
 }
 \description{
-Multiple change-point detection using the PELT algorithm for mean/variance
-with a linear-time cost under suitable penalty choices. This function wraps
-the PELT implementation in the \code{changepoint} package.
+Multiple change-point detection using the PELT algorithm for Gaussian
+mean/variance with Liu-Wu-Zidek (LWZ) penalty.
 }
 \details{
 PELT performs optimal partitioning while pruning candidate change-point

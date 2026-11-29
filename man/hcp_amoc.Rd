@@ -11,8 +11,7 @@ hcp_amoc()
 }
 \description{
 Change-point detection method focusing on identifying at most one change in
-mean and/or variance. This is a wrapper around the AMOC implementation from
-the \code{changepoint} package.
+mean and/or variance via exact single-split Gaussian profile log-likelihood.
 }
 \details{
 AMOC detects a single most significant change point under a cost function

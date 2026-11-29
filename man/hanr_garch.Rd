@@ -2,7 +2,7 @@
 % Please edit documentation in R/hanr_garch.R
 \name{hanr_garch}
 \alias{hanr_garch}
-\title{Anomaly detector using GARCH}
+\title{Anomaly detector using GARCH (native ARMA(1,1)-GARCH(1,1))}
 \usage{
 hanr_garch()
 }
@@ -10,12 +10,10 @@ hanr_garch()
 \code{hanr_garch} object.
 }
 \description{
-Fits a GARCH model to capture conditional heteroskedasticity and flags
-observations with large standardized residuals as anomalies. Wraps \code{rugarch}.
-}
-\details{
-A sGARCH(1,1) with ARMA(1,1) mean is estimated. Standardized residuals are
-summarized and thresholded via \code{harutils()}.
+Fits a native ARMA(1,1)-GARCH(1,1) Gaussian maximum-likelihood model to
+capture conditional heteroskedasticity and flags observations with large
+standardized residuals as anomalies. Self-contained base-R implementation
+shared across the DAL stack.
 }
 \examples{
 library(daltoolbox)
@@ -43,8 +41,8 @@ print(detection[(detection$event),])
 \references{
 \itemize{
 \item Engle RF (1982). Autoregressive Conditional Heteroscedasticity with Estimates of
-the Variance of United Kingdom Inflation. Econometrica, 50(4):987–1007.
+the Variance of United Kingdom Inflation. Econometrica, 50(4):987-1007.
 \item Bollerslev T (1986). Generalized Autoregressive Conditional Heteroskedasticity.
-Journal of Econometrics, 31(3):307–327.
+Journal of Econometrics, 31(3):307-327.
 }
 }

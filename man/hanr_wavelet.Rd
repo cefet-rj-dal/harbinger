@@ -17,8 +17,10 @@ Multiresolution decomposition via wavelets; anomalies are flagged where
 aggregated wavelet detail coefficients indicate unusual energy.
 }
 \details{
-The series is decomposed with MODWT and detail bands are aggregated to
-compute a magnitude signal that is thresholded using \code{harutils()}.
+The series is decomposed with a native Maximal Overlap Discrete Wavelet
+Transform (MODWT, Percival & Walden, 2000) aligned with \code{tspredit} /
+\code{pytspredit.wavelet}, and detail bands are aggregated to compute a magnitude
+signal thresholded using \code{harutils()}.
 }
 \examples{
 library(daltoolbox)
@@ -46,6 +48,8 @@ print(detection[(detection$event),])
 \references{
 \itemize{
 \item Mallat S (1989). A theory for multiresolution signal decomposition: The wavelet
-representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674–693.
+representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674-693.
+\item Percival DB, Walden AT (2000). Wavelet Methods for Time Series Analysis.
+Cambridge University Press.
 }
 }

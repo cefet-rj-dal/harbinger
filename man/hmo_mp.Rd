@@ -2,24 +2,38 @@
 % Please edit documentation in R/hmo_mp.R
 \name{hmo_mp}
 \alias{hmo_mp}
-\title{Motif discovery using Matrix Profile}
+\title{Motif discovery using Matrix Profile (Keogh++ STOMP)}
 \usage{
-hmo_mp(mode = "stamp", w, qtd)
+hmo_mp(
+  w = 4,
+  qtd = 2,
+  n_motifs = 1,
+  n_neighbors = 10,
+  radius = 3,
+  annotation = TRUE
+)
 }
 \arguments{
-\item{mode}{Character. Algorithm: one of "stomp", "stamp", "simple",
-"mstomp", "scrimp", "valmod", "pmp".}
+\item{w}{Integer. Subsequence window size (must be >= 4).}
 
-\item{w}{Integer. Subsequence window size.}
+\item{qtd}{Integer. Minimum number of occurrences to classify a motif group (>= 2).}
 
-\item{qtd}{Integer. Minimum number of occurrences to classify as a motif.}
+\item{n_motifs}{Integer. Maximum number of motif groups to extract (default 1).}
+
+\item{n_neighbors}{Integer. Maximum extra occurrences gathered per motif group (default 10).}
+
+\item{radius}{Numeric. Radius multiplier around the motif pair distance (default 3).}
+
+\item{annotation}{Logical. Apply Flatness Annotation Vector (Dau & Keogh 2017) when TRUE.}
 }
 \value{
 \code{hmo_mp} object.
 }
 \description{
-Discovers repeated subsequences (motifs) using Matrix Profile methods as
-implemented in the \code{tsmp} package \url{doi:10.32614/RJ-2020-021}.
+Discovers repeated subsequences (motifs) using the canonical Keogh Matrix
+Profile (STOMP) with optional Flatness Annotation Vector (Dau & Keogh 2017,
+Matrix Profile V) to suppress trivial low-variance segments. Self-contained
+native implementation shared across the DAL stack.
 }
 \examples{
 library(daltoolbox)
@@ -32,7 +46,7 @@ dataset <- examples_motifs$simple
 head(dataset)
 
 # Configure motif discovery via Matrix Profile
-model <- hmo_mp("stamp", 4, 3)
+model <- hmo_mp(w = 4, qtd = 3)
 
 # Fit the model
 model <- fit(model, dataset$serie)
@@ -46,8 +60,14 @@ print(detection[(detection$event),])
 }
 \references{
 \itemize{
-\item Yeh CCM, et al. (2016). Matrix Profile I/II: All-pairs similarity joins and scalable
-time series motifs/discord discovery. IEEE ICDM.
-\item Tavenard R, et al. tsmp: The Matrix Profile in R. The R Journal (2020). doi:10.32614/RJ-2020-021
+\item Yeh CCM, Zhu Y, Ulanova L, Begum N, Ding Y, Dau HA, Silva DF, Mueen A,
+Keogh E (2016). Matrix Profile I: All Pairs Similarity Joins for Time
+Series. IEEE ICDM 2016. doi:10.1109/ICDM.2016.0179
+\item Zhu Y, Zimmerman Z, Senobari NS, Yeh CCM, Funning G, Mueen A, Brisk P,
+Keogh E (2016). Matrix Profile II: STOMP. IEEE ICDM 2016.
+doi:10.1109/ICDM.2016.0085
+\item Dau HA, Keogh E (2017). Matrix Profile V: A Generic Technique to
+Incorporate Domain Knowledge into Motif Discovery. ACM SIGKDD 2017.
+doi:10.1145/3097983.3097993
 }
 }

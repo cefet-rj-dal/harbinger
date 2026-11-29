@@ -15,8 +15,9 @@ hanr_emd(noise = 0.1, trials = 5)
 \code{hanr_emd} object
 }
 \description{
-Empirical Mode Decomposition (CEEMD) to extract intrinsic mode functions and
-flag anomalies from high-frequency components. Wraps \code{hht::CEEMD}.
+Empirical Mode Decomposition to extract intrinsic mode functions and flag
+anomalies from high-frequency components. Uses the native deterministic EMD
+shared across the DAL stack (no \code{hht} dependency).
 }
 \examples{
 library(daltoolbox)

@@ -13,8 +13,8 @@ hcp_binseg(Q = 2)
 \code{hcp_binseg} object.
 }
 \description{
-Multi-change-point detection via Binary Segmentation on mean/variance using
-the \code{changepoint} package.
+Multi-change-point detection via Binary Segmentation on Gaussian
+mean/variance profile log-likelihood.
 }
 \details{
 Binary Segmentation recursively partitions the series around the largest

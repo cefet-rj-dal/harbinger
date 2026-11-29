@@ -40,3 +40,10 @@ detection <- detect(model, dataset$serie)
 print(detection[(detection$event),])
 
 }
+\references{
+\itemize{
+\item Takeuchi, J., Yamanishi, K. (2006). A unifying framework for detecting
+outliers and change points from time series. IEEE TKDE, 18(4):482-492.
+doi:10.1109/TKDE.2006.1599387
+}
+}
