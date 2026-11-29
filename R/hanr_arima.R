@@ -4,12 +4,9 @@
 #' residuals as anomalies.
 #'
 #' @details
-#' This is the backport of the Python `pyharbinger::HanrArima` releitura. Instead
-#' of `forecast::auto.arima`, the ARIMA order is selected by the DAL ARIMA
-#' auto-selector [tspredit::fit_arima()] -- the native (base `stats::arima`)
-#' replacement for `auto.arima` -- so `harbinger` no longer depends on the
-#' `forecast` package. `auto = "aicc"` (default) is a compact AICc search; the
-#' detector flags points whose in-sample ARIMA residual is unusually large.
+#' Fits an automatic ARIMA model via `tspredit` (`fit_arima()` when exported,
+#' otherwise `ts_arima()`) and flags points whose in-sample ARIMA residual is
+#' unusually large.
 #'
 #' The first `sw_size = max(p, d + 1, q)` residuals are a warm-up window: they are
 #' neutralised **before** the outlier statistics (not only masked afterwards), so a
@@ -17,9 +14,8 @@
 #' anomalies. Residual magnitudes are summarised via a distance function and
 #' thresholded with the outlier heuristics from `harutils()`.
 #'
-#' @param auto Order selector forwarded to [tspredit::fit_arima()]: `"aicc"`
-#'   (default, compact AICc search) or `"cv"` (the heavier ARIMA++ rolling-origin
-#'   cross-validated selector, tuned for forecasting).
+#' @param auto Order selector forwarded when `tspredit::fit_arima()` is available:
+#'   `"aicc"` (default, compact AICc search) or `"cv"` (rolling-origin CV).
 #' @param max_order Cap for the ACF/PACF-driven candidate lags (ARIMA++ `"cv"`).
 #' @param cv_folds Number of rolling origins for the CV selection (ARIMA++ `"cv"`).
 #' @param horizon CV horizon (ARIMA++ `"cv"`); `NULL` -> the detected seasonal period.
@@ -68,28 +64,40 @@ hanr_arima <- function(auto = "aicc", max_order = 12, cv_folds = 2, horizon = NU
 }
 
 
-#'@importFrom tspredit fit_arima
+#'@importFrom tspredit ts_arima
+#'@importFrom tspredit ts_data
 #'@importFrom stats na.omit
 #'@exportS3Method fit hanr_arima
 fit.hanr_arima <- function(obj, serie, ...) {
   # Validate input
   if (is.null(serie)) stop("No data was provided for computation", call. = FALSE)
 
-  # Omit missing values and select the ARIMA order with the DAL auto-selector.
+  # Omit missing values and select the ARIMA order with tspredit.
   serie <- stats::na.omit(serie)
-  sel <- tspredit::fit_arima(
-    as.numeric(serie),
-    auto = obj$auto,
-    max_order = obj$max_order,
-    cv_folds = obj$cv_folds,
-    horizon = obj$horizon
-  )
-
-  obj$p <- sel$order[1]
-  obj$d <- sel$order[2]
-  obj$q <- sel$order[3]
-  obj$include_mean <- isTRUE(sel$include_mean)
-  obj$model <- sel$model
+  x_num <- as.numeric(serie)
+  if ("fit_arima" %in% getNamespaceExports("tspredit")) {
+    fit_fn <- getExportedValue("tspredit", "fit_arima")
+    sel <- fit_fn(
+      x_num,
+      auto = obj$auto,
+      max_order = obj$max_order,
+      cv_folds = obj$cv_folds,
+      horizon = obj$horizon
+    )
+    obj$p <- sel$order[1]
+    obj$d <- sel$order[2]
+    obj$q <- sel$order[3]
+    obj$include_mean <- isTRUE(sel$include_mean)
+    obj$model <- sel$model
+  } else {
+    ts_obj <- tspredit::ts_data(x_num, 1)
+    m <- fit(tspredit::ts_arima(), x = ts_obj)
+    obj$p <- if (!is.null(m$p)) m$p else 1L
+    obj$d <- if (!is.null(m$d)) m$d else 0L
+    obj$q <- if (!is.null(m$q)) m$q else 0L
+    obj$include_mean <- isTRUE(m$include_mean)
+    obj$model <- m$model
+  }
   attr(obj, "params") <- list(p = obj$p, d = obj$d, q = obj$q)
 
   if (is.null(obj$sw_size))

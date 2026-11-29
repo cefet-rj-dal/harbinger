@@ -1,7 +1,7 @@
 #' @title Binary Segmentation (BinSeg)
 #' @description
-#' Multi-change-point detection via Binary Segmentation on mean/variance using
-#' the `changepoint` package.
+#' Multi-change-point detection via Binary Segmentation on Gaussian
+#' mean/variance profile log-likelihood.
 #'
 #' @details
 #' Binary Segmentation recursively partitions the series around the largest

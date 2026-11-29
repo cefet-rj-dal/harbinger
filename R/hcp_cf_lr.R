@@ -29,6 +29,11 @@
 #' # Show detected change points
 #' print(detection[(detection$event),])
 #'
+#' @references
+#' - Takeuchi, J., Yamanishi, K. (2006). A unifying framework for detecting
+#'   outliers and change points from time series. IEEE TKDE, 18(4):482-492.
+#'   doi:10.1109/TKDE.2006.1599387
+#'
 #'@export
 hcp_cf_lr <- function(sw_size = 30) {
   obj <- harbinger()
