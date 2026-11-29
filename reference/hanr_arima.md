@@ -13,10 +13,10 @@ hanr_arima(auto = "aicc", max_order = 12, cv_folds = 2, horizon = NULL)
 
 - auto:
 
-  Order selector forwarded to
-  [`tspredit::fit_arima()`](https://rdrr.io/pkg/tspredit/man/fit_arima.html):
-  `"aicc"` (default, compact AICc search) or `"cv"` (the heavier ARIMA++
-  rolling-origin cross-validated selector, tuned for forecasting).
+  Order selector forwarded when
+  [`tspredit::fit_arima()`](https://rdrr.io/pkg/tspredit/man/fit_arima.html)
+  is available: `"aicc"` (default, compact AICc search) or `"cv"`
+  (rolling-origin CV).
 
 - max_order:
 
@@ -36,16 +36,11 @@ hanr_arima(auto = "aicc", max_order = 12, cv_folds = 2, horizon = NULL)
 
 ## Details
 
-This is the backport of the Python `pyharbinger::HanrArima` releitura.
-Instead of
-[`forecast::auto.arima`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html),
-the ARIMA order is selected by the DAL ARIMA auto-selector
-[`tspredit::fit_arima()`](https://rdrr.io/pkg/tspredit/man/fit_arima.html)
-– the native (base [`stats::arima`](https://rdrr.io/r/stats/arima.html))
-replacement for `auto.arima` – so `harbinger` no longer depends on the
-`forecast` package. `auto = "aicc"` (default) is a compact AICc search;
-the detector flags points whose in-sample ARIMA residual is unusually
-large.
+Fits an automatic ARIMA model via `tspredit`
+([`fit_arima()`](https://rdrr.io/pkg/tspredit/man/fit_arima.html) when
+exported, otherwise
+[`ts_arima()`](https://rdrr.io/pkg/tspredit/man/ts_arima.html)) and
+flags points whose in-sample ARIMA residual is unusually large.
 
 The first `sw_size = max(p, d + 1, q)` residuals are a warm-up window:
 they are neutralised **before** the outlier statistics (not only masked

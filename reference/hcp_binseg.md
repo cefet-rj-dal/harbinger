@@ -1,7 +1,7 @@
 # Binary Segmentation (BinSeg)
 
-Multi-change-point detection via Binary Segmentation on mean/variance
-using the `changepoint` package.
+Multi-change-point detection via Binary Segmentation on Gaussian
+mean/variance profile log-likelihood.
 
 ## Usage
 

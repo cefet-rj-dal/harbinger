@@ -22,15 +22,20 @@ hanr_wavelet(filter = "haar")
 
 ## Details
 
-The series is decomposed with MODWT and detail bands are aggregated to
-compute a magnitude signal that is thresholded using
+The series is decomposed with a native Maximal Overlap Discrete Wavelet
+Transform (MODWT, Percival & Walden, 2000) aligned with `tspredit` /
+`pytspredit.wavelet`, and detail bands are aggregated to compute a
+magnitude signal thresholded using
 [`harutils()`](https://cefet-rj-dal.github.io/harbinger/reference/harutils.md).
 
 ## References
 
 - Mallat S (1989). A theory for multiresolution signal decomposition:
   The wavelet representation. IEEE Transactions on Pattern Analysis and
-  Machine Intelligence, 11(7):674–693.
+  Machine Intelligence, 11(7):674-693.
+
+- Percival DB, Walden AT (2000). Wavelet Methods for Time Series
+  Analysis. Cambridge University Press.
 
 ## Examples
 

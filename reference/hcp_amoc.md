@@ -1,8 +1,8 @@
 # At Most One Change (AMOC)
 
 Change-point detection method focusing on identifying at most one change
-in mean and/or variance. This is a wrapper around the AMOC
-implementation from the `changepoint` package.
+in mean and/or variance via exact single-split Gaussian profile
+log-likelihood.
 
 ## Usage
 

@@ -58,14 +58,18 @@ aggregated wavelet detail coefficients indicate unusual energy.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The series is decomposed with MODWT and detail bands are aggregated to
-compute a magnitude signal that is thresholded using <code><a href="harutils.html">harutils()</a></code>.</p>
+    <p>The series is decomposed with a native Maximal Overlap Discrete Wavelet
+Transform (MODWT, Percival &amp; Walden, 2000) aligned with <code>tspredit</code> /
+<code>pytspredit.wavelet</code>, and detail bands are aggregated to compute a magnitude
+signal thresholded using <code><a href="harutils.html">harutils()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
 
 <ul><li><p>Mallat S (1989). A theory for multiresolution signal decomposition: The wavelet
-representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674–693.</p></li>
+representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674-693.</p></li>
+<li><p>Percival DB, Walden AT (2000). Wavelet Methods for Time Series Analysis.
+Cambridge University Press.</p></li>
 </ul></div>
 
     <div class="section level2">

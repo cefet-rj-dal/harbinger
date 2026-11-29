@@ -1,9 +1,7 @@
 # Pruned Exact Linear Time (PELT)
 
-Multiple change-point detection using the PELT algorithm for
-mean/variance with a linear-time cost under suitable penalty choices.
-This function wraps the PELT implementation in the `changepoint`
-package.
+Multiple change-point detection using the PELT algorithm for Gaussian
+mean/variance with Liu-Wu-Zidek (LWZ) penalty.
 
 ## Usage
 

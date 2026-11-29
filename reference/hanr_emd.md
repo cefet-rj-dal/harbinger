@@ -1,8 +1,8 @@
 # Anomaly detector using EMD
 
-Empirical Mode Decomposition (CEEMD) to extract intrinsic mode functions
-and flag anomalies from high-frequency components. Wraps
-[`hht::CEEMD`](https://rdrr.io/pkg/hht/man/CEEMD.html).
+Empirical Mode Decomposition to extract intrinsic mode functions and
+flag anomalies from high-frequency components. Uses the native
+deterministic EMD shared across the DAL stack (no `hht` dependency).
 
 ## Usage
 

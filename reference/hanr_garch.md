@@ -1,8 +1,9 @@
-# Anomaly detector using GARCH
+# Anomaly detector using GARCH (native ARMA(1,1)-GARCH(1,1))
 
-Fits a GARCH model to capture conditional heteroskedasticity and flags
-observations with large standardized residuals as anomalies. Wraps
-`rugarch`.
+Fits a native ARMA(1,1)-GARCH(1,1) Gaussian maximum-likelihood model to
+capture conditional heteroskedasticity and flags observations with large
+standardized residuals as anomalies. Self-contained base-R
+implementation shared across the DAL stack.
 
 ## Usage
 
@@ -14,20 +15,14 @@ hanr_garch()
 
 `hanr_garch` object.
 
-## Details
-
-A sGARCH(1,1) with ARMA(1,1) mean is estimated. Standardized residuals
-are summarized and thresholded via
-[`harutils()`](https://cefet-rj-dal.github.io/harbinger/reference/harutils.md).
-
 ## References
 
 - Engle RF (1982). Autoregressive Conditional Heteroscedasticity with
   Estimates of the Variance of United Kingdom Inflation. Econometrica,
-  50(4):987–1007.
+  50(4):987-1007.
 
 - Bollerslev T (1986). Generalized Autoregressive Conditional
-  Heteroskedasticity. Journal of Econometrics, 31(3):307–327.
+  Heteroskedasticity. Journal of Econometrics, 31(3):307-327.
 
 ## Examples
 

@@ -49,9 +49,8 @@ residuals as anomalies.</p>
 
 
 <dl><dt id="arg-auto">auto<a class="anchor" aria-label="anchor" href="#arg-auto"></a></dt>
-<dd><p>Order selector forwarded to <code><a href="https://rdrr.io/pkg/tspredit/man/fit_arima.html" class="external-link">tspredit::fit_arima()</a></code>: <code>"aicc"</code>
-(default, compact AICc search) or <code>"cv"</code> (the heavier ARIMA++ rolling-origin
-cross-validated selector, tuned for forecasting).</p></dd>
+<dd><p>Order selector forwarded when <code><a href="https://rdrr.io/pkg/tspredit/man/fit_arima.html" class="external-link">tspredit::fit_arima()</a></code> is available:
+<code>"aicc"</code> (default, compact AICc search) or <code>"cv"</code> (rolling-origin CV).</p></dd>
 
 
 <dt id="arg-max-order">max_order<a class="anchor" aria-label="anchor" href="#arg-max-order"></a></dt>
@@ -72,12 +71,9 @@ cross-validated selector, tuned for forecasting).</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This is the backport of the Python <code>pyharbinger::HanrArima</code> releitura. Instead
-of <code><a href="https://pkg.robjhyndman.com/forecast/reference/auto.arima.html" class="external-link">forecast::auto.arima</a></code>, the ARIMA order is selected by the DAL ARIMA
-auto-selector <code><a href="https://rdrr.io/pkg/tspredit/man/fit_arima.html" class="external-link">tspredit::fit_arima()</a></code> – the native (base <code><a href="https://rdrr.io/r/stats/arima.html" class="external-link">stats::arima</a></code>)
-replacement for <code>auto.arima</code> – so <code>harbinger</code> no longer depends on the
-<code>forecast</code> package. <code>auto = "aicc"</code> (default) is a compact AICc search; the
-detector flags points whose in-sample ARIMA residual is unusually large.</p>
+    <p>Fits an automatic ARIMA model via <code>tspredit</code> (<code><a href="https://rdrr.io/pkg/tspredit/man/fit_arima.html" class="external-link">fit_arima()</a></code> when exported,
+otherwise <code><a href="https://rdrr.io/pkg/tspredit/man/ts_arima.html" class="external-link">ts_arima()</a></code>) and flags points whose in-sample ARIMA residual is
+unusually large.</p>
 <p>The first <code>sw_size = max(p, d + 1, q)</code> residuals are a warm-up window: they are
 neutralised <strong>before</strong> the outlier statistics (not only masked afterwards), so a
 large initialisation transient cannot inflate the threshold and hide the real

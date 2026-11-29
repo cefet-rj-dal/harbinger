@@ -1,36 +1,55 @@
-# Anomaly detector using DTW
+# Anomaly/discord detector using native DTW + DBA clustering
 
-Distance-based anomaly and discord detection using dynamic time warping.
-The detector clusters the series with DTW and flags observations or
-subsequences that are far from the nearest centroid. When `seq` equals
-one, isolated observations are labeled as anomalies. When `seq` is
-greater than one, subsequences are labeled as discords. Wraps the
-`tsclust` implementation from the `dtwclust` package.
+Distance-based anomaly and discord detection using Dynamic Time Warping
+(DTW) with DTW Barycenter Averaging (DBA) centroids (Sakoe & Chiba 1978;
+Berndt & Clifford 1994; Petitjean et al. 2011). When `seq == 1`,
+isolated observations are labeled as anomalies; when `seq > 1`,
+subsequences are labeled as discords. Self-contained base-R
+implementation shared across the DAL stack.
 
 ## Usage
 
 ``` r
-hanct_dtw(seq = 1, centers = NA)
+hanct_dtw(seq = 1, centers = NA, window = NULL, max_iter = 20)
 ```
 
 ## Arguments
 
 - seq:
 
-  sequence size
+  Integer. Subsequence (sliding-window) size (default 1).
 
 - centers:
 
-  number of centroids
+  Integer or NA. Number of centroids (`NA` defaults to
+  `ceil(log10(n))`).
+
+- window:
+
+  Integer or NULL. Optional Sakoe-Chiba warping band width.
+
+- max_iter:
+
+  Integer. Maximum DTW-DBA clustering iterations (default 20).
 
 ## Value
 
-`hanct_dtw` object
+`hanct_dtw` object.
 
 ## References
 
-- Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in
-  Time Series. 1st ed. Cham: Springer Nature Switzerland, 2025.
+- Sakoe H, Chiba S (1978). Dynamic programming algorithm optimization
+  for spoken word recognition. IEEE Trans. ASSP, 26(1):43-49.
+
+- Berndt DJ, Clifford J (1994). Using Dynamic Time Warping to Find
+  Patterns in Time Series. KDD-94 Workshop, pp. 359-370.
+
+- Petitjean F, Ketterlin A, Gancarski P (2011). A global averaging
+  method for dynamic time warping, with applications to clustering.
+  Pattern Recognition, 44(3):678-693.
+
+- Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in
+  Time Series. 1st ed. Cham: Springer Nature Switzerland.
   doi:10.1007/978-3-031-75941-3
 
 ## Examples

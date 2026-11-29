@@ -39,7 +39,7 @@
 - [`hanc_ml()`](https://cefet-rj-dal.github.io/harbinger/reference/hanc_ml.md)
   : Anomaly detector based on ML classification
 - [`hanct_dtw()`](https://cefet-rj-dal.github.io/harbinger/reference/hanct_dtw.md)
-  : Anomaly detector using DTW
+  : Anomaly/discord detector using native DTW + DBA clustering
 - [`hanct_kmeans()`](https://cefet-rj-dal.github.io/harbinger/reference/hanct_kmeans.md)
   : Anomaly detector using k-means
 - [`hanr_arima()`](https://cefet-rj-dal.github.io/harbinger/reference/hanr_arima.md)
@@ -61,7 +61,7 @@
 - [`hanr_fft_sma()`](https://cefet-rj-dal.github.io/harbinger/reference/hanr_fft_sma.md)
   : Anomaly Detector using Adaptive FFT and Moving Average
 - [`hanr_garch()`](https://cefet-rj-dal.github.io/harbinger/reference/hanr_garch.md)
-  : Anomaly detector using GARCH
+  : Anomaly detector using GARCH (native ARMA(1,1)-GARCH(1,1))
 - [`hanr_histogram()`](https://cefet-rj-dal.github.io/harbinger/reference/hanr_histogram.md)
   : Anomaly detector using histograms
 - [`hanr_ml()`](https://cefet-rj-dal.github.io/harbinger/reference/hanr_ml.md)
@@ -141,7 +141,7 @@
 - [`hcp_chow()`](https://cefet-rj-dal.github.io/harbinger/reference/hcp_chow.md)
   : Chow Test (structural break), scale-aware re-implementation
 - [`hcp_garch()`](https://cefet-rj-dal.github.io/harbinger/reference/hcp_garch.md)
-  : Change Finder using GARCH
+  : Change-point detector using GARCH (GARCH++)
 - [`hcp_gft()`](https://cefet-rj-dal.github.io/harbinger/reference/hcp_gft.md)
   : Generalized Fluctuation Test (GFT), scale-aware re-implementation
 - [`hcp_joinpoint()`](https://cefet-rj-dal.github.io/harbinger/reference/hcp_joinpoint.md)
@@ -157,11 +157,11 @@
 - [`hcp_waypoint()`](https://cefet-rj-dal.github.io/harbinger/reference/hcp_waypoint.md)
   : Waypoint: adaptive change-point detection with autoencoder and CUSUM
 - [`hdis_mp()`](https://cefet-rj-dal.github.io/harbinger/reference/hdis_mp.md)
-  : Discord discovery using Matrix Profile
+  : Discord discovery using Matrix Profile (Keogh++ STOMP)
 - [`hdis_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/hdis_sax.md)
   : Discord discovery using SAX
 - [`hmo_mp()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_mp.md)
-  : Motif discovery using Matrix Profile
+  : Motif discovery using Matrix Profile (Keogh++ STOMP)
 - [`hmo_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_sax.md)
   : Motif discovery using SAX
 - [`hmo_xsax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_xsax.md)
