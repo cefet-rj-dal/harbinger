@@ -62,11 +62,10 @@ model <- fit(model, dataset$serie)
 
 # Run detection
 detection <- detect(model, dataset$serie)
-#> Warning: The number of changepoints identified is Q, it is advised to increase Q to make sure changepoints have not been missed.
 
 # Show detected change points
 print(detection[(detection$event),])
 #>    idx event        type
-#> 19  19  TRUE changepoint
-#> 85  85  TRUE changepoint
+#> 20  20  TRUE changepoint
+#> 84  84  TRUE changepoint
 ```

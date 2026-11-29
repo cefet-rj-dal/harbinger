@@ -57,12 +57,6 @@ detection <- detect(model, dataset$serie)
 # Show detected change points
 print(detection[(detection$event),])
 #>    idx event        type
-#> 9    9  TRUE changepoint
-#> 19  19  TRUE changepoint
-#> 29  29  TRUE changepoint
-#> 39  39  TRUE changepoint
-#> 60  60  TRUE changepoint
-#> 71  71  TRUE changepoint
-#> 81  81  TRUE changepoint
-#> 91  91  TRUE changepoint
+#> 24  24  TRUE changepoint
+#> 75  75  TRUE changepoint
 ```

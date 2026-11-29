@@ -9,7 +9,7 @@ the changepoint package."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">harbinger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.757</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.767</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,13 +95,12 @@ is met. This is a fast heuristic widely used in practice.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Run detection</span></span></span>
 <span class="r-in"><span><span class="va">detection</span> <span class="op">&lt;-</span> <span class="fu"><a href="detect.html">detect</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">dataset</span><span class="op">$</span><span class="va">serie</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>The number of changepoints identified is Q, it is advised to increase Q to make sure changepoints have not been missed.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Show detected change points</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">detection</span><span class="op">[</span><span class="op">(</span><span class="va">detection</span><span class="op">$</span><span class="va">event</span><span class="op">)</span>,<span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    idx event        type</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  19  TRUE changepoint</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 85  85  TRUE changepoint</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  20  TRUE changepoint</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84  84  TRUE changepoint</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
