@@ -160,8 +160,8 @@ The [public course material](https://github.com/eogasawara/series-temporais/) in
 
 ## Slides and Videos
 
-- [Slide decks](https://github.com/cefet-rj-dal/harbinger/tree/main/examples/slides/) - one presentation per topic, indexed in `examples/slides/README.md`.
-- [Video index](https://github.com/cefet-rj-dal/harbinger/tree/main/examples/videos/) - one entry per published video, indexed in `examples/videos/README.md`.
+- [Slide decks](https://github.com/cefet-rj-dal/harbinger/tree/master/examples/slides/) - one presentation per topic, indexed in `examples/slides/README.md`.
+- [Video index](https://github.com/cefet-rj-dal/harbinger/tree/master/examples/videos/) - one entry per published video, indexed in `examples/videos/README.md`.
 
 ---
 
