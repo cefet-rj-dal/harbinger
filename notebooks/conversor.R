@@ -118,12 +118,13 @@ summarize_phase <- function(results, phase) {
 
 # Convert a Jupyter notebook (.ipynb) to R Markdown (.Rmd)
 convert_ipynb_to_rmarkdown <- function(input) {
-  # Require rmarkdown without attaching; return a clear message if missing
-  if (!require("rmarkdown")) return("Missing necessary package: 'rmarkdown'")
+  if (!requireNamespace("rmarkdown", quietly = TRUE)) {
+    stop("Missing necessary package: 'rmarkdown'")
+  }
 
   # Validate extension
   if (tolower(xfun::file_ext(input)) != "ipynb") {
-    return("Error: Invalid file format")
+    stop("Error: Invalid file format")
   }
 
   # Perform conversion
@@ -166,14 +167,16 @@ build_output_paths <- function(input) {
 # Knit an .Rmd to .md under 'examples/' and relocate figures to
 # '<examples-subdir>/fig/<doc-basename>/'.
 convert_rmd_md <- function(input) {
-  # Require needed packages; keep behavior consistent with original
-  if (!require("rmarkdown")) return("Missing necessary package: 'rmarkdown'")
-  if (!require("markdown"))  return("Missing necessary package: 'markdown'")
-  if (!require("knitr"))     return("Missing necessary package: 'knitr'")
+  if (!requireNamespace("knitr", quietly = TRUE)) {
+    stop("Missing necessary package: 'knitr'")
+  }
+  if (!requireNamespace("xfun", quietly = TRUE)) {
+    stop("Missing necessary package: 'xfun'")
+  }
 
   # Validate extension
   if (tolower(xfun::file_ext(input)) != "rmd") {
-    return("Error: Invalid file format")
+    stop("Error: Invalid file format")
   }
 
   paths  <- build_output_paths(input)
@@ -197,7 +200,7 @@ convert_rmd_md <- function(input) {
   }
 
   # Knit Rmd -> md (knitr will write figures under './figure' by default)
-  knit(input, mdfile)
+  knitr::knit(input, mdfile)
 
   # Move figures from './figure' to '<md-dir>/fig/<doc-basename>/' if they exist
   if (dir.exists("figure")) {
@@ -225,19 +228,29 @@ convert_rmd_md <- function(input) {
   con_out <- file(mdfile, encoding = "UTF-8")
   on.exit(close(con_out), add = TRUE)
   writeLines(data, con_out)
+
+  err_lines <- grep("^## Error", data, value = TRUE)
+  if (length(err_lines) > 0) {
+    stop("Chunk error(s) in generated Markdown: ", paste(utils::head(err_lines, 3), collapse = " | "))
+  }
 }
 
 # Extract a pure .R script under 'examples/<subdir>/r/'.
 convert_rmd_r <- function(input) {
-  if (!require("knitr")) return("Missing necessary package: 'knitr'")
+  if (!requireNamespace("knitr", quietly = TRUE)) {
+    stop("Missing necessary package: 'knitr'")
+  }
+  if (!requireNamespace("xfun", quietly = TRUE)) {
+    stop("Missing necessary package: 'xfun'")
+  }
 
   if (tolower(xfun::file_ext(input)) != "rmd") {
-    return("Error: Invalid file format")
+    stop("Error: Invalid file format")
   }
 
   paths <- build_output_paths(input)
   rfile <- paths$rfile
-  if (basename(rfile) == "README.R") {
+  if (tolower(basename(rfile)) == "readme.r") {
     return(invisible(NULL))
   }
   r_dir <- dirname(rfile)
