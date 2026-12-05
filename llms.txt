@@ -38,8 +38,8 @@ The development version is available on GitHub:
 
 ``` r
 
-library(devtools)
-devtools::install_github("cefet-rj-dal/harbinger", force = TRUE, upgrade = "never")
+# install.packages("pak")
+pak::pak("cefet-rj-dal/harbinger")
 ```
 
 ------------------------------------------------------------------------
