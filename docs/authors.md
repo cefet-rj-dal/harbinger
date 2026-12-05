@@ -35,7 +35,7 @@
 
 - **Rebecca Salles**. Author.
 
-- **CEFET/RJ**. Copyright holder.
+- **UFCIRJ**. Copyright holder.
 
 ## Citation
 
