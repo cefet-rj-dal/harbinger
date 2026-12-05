@@ -50,7 +50,8 @@ if (FALSE) {
 }
 
 if (FALSE) {
-  devtools::install(dependencies = TRUE, build_vignettes = TRUE)
+  # install.packages("pak")
+  pak::local_install(dependencies = TRUE)
   utils::browseVignettes()
 }
 
