@@ -29,7 +29,7 @@ exemplos reestruturados e paridade R↔Python validada família a família junto
 - Instalação a partir do GitHub pelo padrão `pak` (`pak::pak("cefet-rj-dal/harbinger")`).
 - **Autoridade de documentação e paridade:** a documentação normativa de paridade
   (`../../pydaltoolbox/develop/parity.md` + `../../pyharbinger/develop/parity.md`) e de
-  documentação/auditoria (`../../pyharbinger/develop/documentation_authority.md`) é governada pela
+  documentação/auditoria (`../../pyharbinger/develop/parity.md` (§4)) é governada pela
   versão em Python.
 - **Versionamento conduzido pelo Python (Boeing):** o pacote Python (`pyharbinger`) lidera a
   sequência Boeing (sempre ao menos uma sequência à frente do R, salvo quando já adiante). A cada
