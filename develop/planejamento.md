@@ -2,7 +2,7 @@
 
 Somente o que vem a seguir. O pacote R `harbinger` (detecção de eventos em séries temporais do
 ecossistema DAL) tem port Python público `pyharbinger`, que espelha seus detectores (ver
-`../../pyharbinger/develop/mapeamento.md`). Os detectores concretos Deep ++ e seus exemplos
+`../../pyharbinger/develop/parity.md`). Os detectores concretos Deep ++ e seus exemplos
 pertencem a `daltoolboxdp`/`pydaltoolboxdp` (ver `deep_ownership.md`); aqui ficam os contratos e
 os detectores genéricos. Ao concluir um passo, registrar no histórico e atualizar este arquivo.
 
@@ -12,8 +12,6 @@ exemplos reestruturados e paridade R↔Python validada família a família junto
 
 ## Pendente
 
-- **Uniformização da paridade** entre repositórios (alinhamento fino), conforme
-  `../../pydaltoolbox/develop/parity-uniformizacao.md`, casado com o `pyharbinger`.
 - **Submissão ao CRAN** (Eduardo faz): `harbinger 2.2.777`, incluindo a renderização do pipeline
   de docs (`examples/*.md` + `docs/`).
 
@@ -29,4 +27,12 @@ exemplos reestruturados e paridade R↔Python validada família a família junto
 - Trabalhar em `master` (branch default deste repo), sem branches órfãs.
 - `devtools::document()` regenera `NAMESPACE`/`man`; rodar R de arquivo `.R` via `Rscript --vanilla`.
 - Instalação a partir do GitHub pelo padrão `pak` (`pak::pak("cefet-rj-dal/harbinger")`).
+- **Autoridade de documentação e paridade:** a documentação normativa de paridade
+  (`../../pydaltoolbox/develop/parity.md` + `../../pyharbinger/develop/parity.md`) e de
+  documentação/auditoria (`../../pyharbinger/develop/documentation_authority.md`) é governada pela
+  versão em Python.
+- **Versionamento conduzido pelo Python (Boeing):** o pacote Python (`pyharbinger`) lidera a
+  sequência Boeing (sempre ao menos uma sequência à frente do R, salvo quando já adiante). A cada
+  atualização do R no CRAN, a versão R sobe para igualar a versão Python vigente; o próximo avanço
+  volta a iniciar no Python.
 - Não publicar no CRAN, commitar ou fazer push sem autorização explícita do Eduardo.

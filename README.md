@@ -5,9 +5,10 @@
 
 <!-- badges: start -->
 
+[![CRAN status](https://www.r-pkg.org/badges/version/harbinger)](https://CRAN.R-project.org/package=harbinger)
+![CRAN Downloads](https://cranlogs.r-pkg.org/badges/harbinger)
 ![GitHub
 Stars](https://img.shields.io/github/stars/cefet-rj-dal/harbinger?logo=Github)
-![CRAN Downloads](https://cranlogs.r-pkg.org/badges/harbinger)
 <!-- badges: end -->
 
 **Harbinger** is an R framework for time series event detection. It
@@ -22,8 +23,6 @@ evaluate whether the detected events actually correspond to the
 phenomenon of interest. Harbinger supports this full learning and
 experimentation path with consistent method APIs and reusable experiment
 workflows.
-
-Current package version in this repository: `2.1.707`.
 
 ------------------------------------------------------------------------
 
