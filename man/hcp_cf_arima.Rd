@@ -28,9 +28,6 @@ online SDAR (Sequentially Discounting AutoRegressive) ChangeFinder of Takeuchi
 takes the \strong{union} with a Gaussian mean+variance structural break
 (shared with \code{hcp_chow}/\code{hcp_gft}), which recovers the smooth trend/slope
 changes the AR-surprise score is blind to.
-
-This mirrors the canonical implementation in the \code{pyharbinger} package (class
-\code{HcpCfArima}); the two implementations produce identical detections.
 }
 \examples{
 library(daltoolbox)

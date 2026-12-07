@@ -10,9 +10,6 @@
 #' (shared with `hcp_chow`/`hcp_gft`), which recovers the smooth trend/slope
 #' changes the AR-surprise score is blind to.
 #'
-#' This mirrors the canonical implementation in the `pyharbinger` package (class
-#' `HcpCfArima`); the two implementations produce identical detections.
-#'
 #' @param sw_size Integer. Smoothing window for the two-stage scores / warm-up.
 #' @param r SDAR forgetting (discounting) factor.
 #' @param order Autoregressive order of the SDAR model.

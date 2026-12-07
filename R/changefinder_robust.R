@@ -7,11 +7,6 @@
 #' shared with \code{hcp_chow}/\code{hcp_gft}). See \code{hcp_cf_arima} /
 #' \code{hcp_cf_ets} for the references.
 #'
-#' These functions mirror, line for line, the canonical Python implementation in
-#' the \code{pyharbinger} package (\code{changepoint.py}: \code{_causal_ma},
-#' \code{_sdar_ar_scores}, \code{_sdar_holt_scores},
-#' \code{_HcpRobustChangeFinder}), so the two packages produce identical detections.
-#'
 #' @keywords internal
 #' @noRd
 NULL

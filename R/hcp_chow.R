@@ -10,9 +10,6 @@
 #'it also detects variance/scale regime changes the mean-only Chow test is blind
 #'to. The break is scanned over the trimmed range following the sup-type
 #'construction of Andrews (1993).
-#'
-#'This mirrors the canonical implementation in the \code{pyharbinger} package
-#'(class \code{HcpChow}); the two implementations produce identical detections.
 #'@return \code{hcp_chow} object
 #'@examples
 #'library(daltoolbox)

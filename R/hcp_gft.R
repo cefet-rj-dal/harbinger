@@ -11,9 +11,6 @@
 #' conservative LWZ information criterion (Liu, Wu & Zidek 1997) instead of the
 #' Gaussian BIC, which curbs over-segmentation; (3) the Bai-Perron dynamic
 #' program is vectorised.
-#'
-#' This mirrors the canonical implementation in the \code{pyharbinger} package
-#' (class \code{HcpGft}); the two implementations produce identical detections.
 #' @param penalty break-count information criterion: \code{"lwz"} (default,
 #'   conservative) or \code{"bic"}.
 #' @return \code{hcp_gft} object

@@ -53,9 +53,6 @@ streaming recursion.
 Bayesian predictive surprise \verb{-log p(x_t | x_\{1:t-1\})} via a causal robust
 local z-score, replacing \code{ocp}'s noisy three-list voting.
 }
-
-This mirrors the canonical implementation in the \code{pyharbinger} package (class
-\code{HcpBocpd}); the two implementations produce identical detections.
 }
 \examples{
 library(daltoolbox)

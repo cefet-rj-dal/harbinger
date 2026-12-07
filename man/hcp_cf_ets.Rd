@@ -30,9 +30,6 @@ ChangeFinder of Takeuchi & Yamanishi (2006) with a \emph{discounted Holt}
 the \strong{union} with a Gaussian mean+variance structural break (shared with
 \code{hcp_chow}/\code{hcp_gft}), which recovers smooth trend/slope changes the surprise
 score is blind to.
-
-This mirrors the canonical implementation in the \code{pyharbinger} package (class
-\code{HcpCfEts}); the two implementations produce identical detections.
 }
 \examples{
 library(daltoolbox)

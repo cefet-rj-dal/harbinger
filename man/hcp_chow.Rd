@@ -20,9 +20,6 @@ log-likelihood ratio over an unknown break date. It is therefore scale-aware --
 it also detects variance/scale regime changes the mean-only Chow test is blind
 to. The break is scanned over the trimmed range following the sup-type
 construction of Andrews (1993).
-
-This mirrors the canonical implementation in the \code{pyharbinger} package
-(class \code{HcpChow}); the two implementations produce identical detections.
 }
 \examples{
 library(daltoolbox)

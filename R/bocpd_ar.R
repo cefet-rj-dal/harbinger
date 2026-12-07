@@ -7,11 +7,6 @@
 #' carried in log-space with eps-pruning, and change points read from the
 #' Bayesian predictive surprise via a causal robust local z-score.
 #'
-#' These functions mirror, line for line, the canonical Python implementation in
-#' the \code{pyharbinger} package (\code{changepoint.py}: \code{_bocpd_ar_surprise},
-#' \code{_bocpd_local_z}, \code{_bocpd_peaks}), so the two packages produce
-#' identical detections.
-#'
 #' @keywords internal
 #' @noRd
 NULL

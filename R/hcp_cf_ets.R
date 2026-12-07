@@ -10,9 +10,6 @@
 #' `hcp_chow`/`hcp_gft`), which recovers smooth trend/slope changes the surprise
 #' score is blind to.
 #'
-#' This mirrors the canonical implementation in the `pyharbinger` package (class
-#' `HcpCfEts`); the two implementations produce identical detections.
-#'
 #' @param sw_size Integer. Smoothing window for the two-stage scores / warm-up.
 #' @param alpha Holt level smoothing factor.
 #' @param beta Holt trend smoothing factor.

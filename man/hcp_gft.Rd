@@ -25,9 +25,6 @@ only breaks in the mean/trend; (2) the number of breaks is chosen by the
 conservative LWZ information criterion (Liu, Wu & Zidek 1997) instead of the
 Gaussian BIC, which curbs over-segmentation; (3) the Bai-Perron dynamic
 program is vectorised.
-
-This mirrors the canonical implementation in the \code{pyharbinger} package
-(class \code{HcpGft}); the two implementations produce identical detections.
 }
 \examples{
 library(daltoolbox)

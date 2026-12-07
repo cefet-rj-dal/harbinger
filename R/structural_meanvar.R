@@ -7,11 +7,6 @@
 #' (not only in the mean/trend) are detected. See \code{hcp_gft} / \code{hcp_chow}
 #' for the references.
 #'
-#' These functions mirror, line for line, the canonical Python implementation in
-#' the \code{pyharbinger} package (\code{changepoint.py}: \code{_mv_prefix},
-#' \code{_meanvar_breakpoints}, \code{_meanvar_single_break}), so the two packages
-#' produce identical detections.
-#'
 #' @keywords internal
 #' @noRd
 NULL

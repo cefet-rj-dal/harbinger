@@ -20,9 +20,6 @@
 #'     local z-score, replacing `ocp`'s noisy three-list voting.
 #' }
 #'
-#' This mirrors the canonical implementation in the `pyharbinger` package (class
-#' `HcpBocpd`); the two implementations produce identical detections.
-#'
 #' @param hazard Positive scalar; the prior change probability per step is
 #'   `1 / hazard`.
 #' @param threshold Local z-score a surprise peak must reach to be flagged.
