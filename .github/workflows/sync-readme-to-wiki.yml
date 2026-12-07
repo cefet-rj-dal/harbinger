@@ -3,6 +3,7 @@ name: Sync README to Wiki
 on:
   push:
     branches:
+      - main
       - master
     paths:
       - README.md
