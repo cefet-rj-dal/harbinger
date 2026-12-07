@@ -1,9 +1,5 @@
 # ![Harbinger package logo](https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/inst/logo.png) Harbinger
 
-![GitHub
-Stars](https://img.shields.io/github/stars/cefet-rj-dal/harbinger?logo=Github)![CRAN
-Downloads](https://cranlogs.r-pkg.org/badges/harbinger)
-
 **Harbinger** is an R framework for time series event detection. It
 provides a unified interface for anomaly detection, change-point
 detection, motif discovery, discord discovery, transformations,
@@ -16,8 +12,6 @@ evaluate whether the detected events actually correspond to the
 phenomenon of interest. Harbinger supports this full learning and
 experimentation path with consistent method APIs and reusable experiment
 workflows.
-
-Current package version in this repository: `2.1.707`.
 
 ------------------------------------------------------------------------
 
