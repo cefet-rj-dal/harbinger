@@ -11,10 +11,6 @@ takes the **union** with a Gaussian mean+variance structural break
 (shared with `hcp_chow`/`hcp_gft`), which recovers the smooth
 trend/slope changes the AR-surprise score is blind to.
 
-This mirrors the canonical implementation in the `pyharbinger` package
-(class `HcpCfArima`); the two implementations produce identical
-detections.
-
 ## Usage
 
 ``` r

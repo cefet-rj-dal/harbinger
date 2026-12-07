@@ -21,10 +21,6 @@ of BOCPD (Adams & MacKay 2007) with documented innovations over the
     Bayesian predictive surprise `-log p(x_t | x_{1:t-1})` via a causal
     robust local z-score, replacing `ocp`'s noisy three-list voting.
 
-This mirrors the canonical implementation in the `pyharbinger` package
-(class `HcpBocpd`); the two implementations produce identical
-detections.
-
 ## Usage
 
 ``` r

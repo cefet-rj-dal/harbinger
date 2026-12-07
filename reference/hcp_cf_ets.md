@@ -11,10 +11,6 @@ exponential-smoothing analogue of SDAR) predictor, and takes the
 `hcp_chow`/`hcp_gft`), which recovers smooth trend/slope changes the
 surprise score is blind to.
 
-This mirrors the canonical implementation in the `pyharbinger` package
-(class `HcpCfEts`); the two implementations produce identical
-detections.
-
 ## Usage
 
 ``` r

@@ -12,9 +12,6 @@ the conservative LWZ information criterion (Liu, Wu & Zidek 1997)
 instead of the Gaussian BIC, which curbs over-segmentation; (3) the
 Bai-Perron dynamic program is vectorised.
 
-This mirrors the canonical implementation in the `pyharbinger` package
-(class `HcpGft`); the two implementations produce identical detections.
-
 ## Usage
 
 ``` r
