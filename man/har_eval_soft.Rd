@@ -54,5 +54,11 @@ plot(grf)
 Chen, C., Garibaldi, J., Porto, F., Ogasawara, E. SoftED: Metrics for soft evaluation of
 time series event detection. Computers and Industrial Engineering, 2024.
 doi:10.1016/j.cie.2024.110728
+\item Salles R, Escobar L, Baroni L, Zorrilla R, Ziviani A, Kreischer V,
+Delicato F, Pires PF, Maia L, Coutinho R, Assis L, Ogasawara E (2020).
+Evaluating temporal bias in time series event detection methods.
+Information Sciences.
+\item Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
+Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
 }
 }

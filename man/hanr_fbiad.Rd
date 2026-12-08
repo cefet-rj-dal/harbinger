@@ -46,5 +46,7 @@ print(detection[(detection$event),])
 Ogasawara, E. Forward and Backward Inertial Anomaly Detector: A Novel Time Series
 Event Detection Method. Proceedings of the International Joint Conference on Neural
 Networks, 2022. doi:10.1109/IJCNN55064.2022.9892088
+\item Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
+Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
 }
 }

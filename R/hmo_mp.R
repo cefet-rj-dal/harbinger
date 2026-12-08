@@ -2,8 +2,7 @@
 #' @description
 #' Discovers repeated subsequences (motifs) using the canonical Keogh Matrix
 #' Profile (STOMP) with optional Flatness Annotation Vector (Dau & Keogh 2017,
-#' Matrix Profile V) to suppress trivial low-variance segments. Self-contained
-#' native implementation shared across the DAL stack.
+#' Matrix Profile V) to suppress trivial low-variance segments.
 #'
 #' @param w Integer. Subsequence window size (must be >= 4).
 #' @param qtd Integer. Minimum number of occurrences to classify a motif group (>= 2).
@@ -45,6 +44,9 @@
 #' - Dau HA, Keogh E (2017). Matrix Profile V: A Generic Technique to
 #'   Incorporate Domain Knowledge into Motif Discovery. ACM SIGKDD 2017.
 #'   doi:10.1145/3097983.3097993
+#' - Batista GEAPA, Keogh EJ, Tataw OM, de Souza VMA (2014). CID: an efficient
+#'   complexity-invariant distance for time series. Data Mining and Knowledge
+#'   Discovery, 28(3):634-669.
 #'
 #'@export
 hmo_mp <- function(w = 4, qtd = 2, n_motifs = 1, n_neighbors = 10, radius = 3, annotation = TRUE) {

@@ -39,6 +39,10 @@
 #' @references
 #' - Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
 #'   Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
+#' - Huang NE, Shen Z, Long SR, Wu MC, Shih HH, Zheng Q, Yen N-C, Tung CC,
+#'   Liu HH (1998). The empirical mode decomposition and the Hilbert spectrum
+#'   for nonlinear and non-stationary time series analysis. Proc. R. Soc. Lond. A,
+#'   454(1971):903-995.
 #'
 #'@export
 hanr_rtad <- function(sw_size = 30, noise = 0.001, trials = 5, sigma = sd) {

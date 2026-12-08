@@ -34,6 +34,8 @@
 #' @references
 #' - Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of changepoints
 #'   with a linear computational cost. JASA, 107(500):1590–1598.
+#' - Liu J, Wu S, Zidek JV (1997). On segmented multivariate regression.
+#'   Statistica Sinica, 7(2):497-525.
 #'
 #' @export
 hcp_pelt <- function() {

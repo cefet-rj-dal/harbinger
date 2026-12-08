@@ -21,6 +21,9 @@
 #' @importFrom daltoolbox transform
 #'
 #' @references
+#' - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of time series,
+#'   with implications for streaming algorithms. Data Mining and Knowledge Discovery 15,
+#'   107-144. doi:10.1007/s10618-007-0064-z
 #' - Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
 #'   Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
 #' @export

@@ -37,6 +37,10 @@
 #'   Bezerra, E., Porto, F., Ogasawara, E. REMD: A Novel Hybrid Anomaly Detection Method Based on
 #'   EMD and ARIMA. Proceedings of the International Joint Conference on Neural Networks, 2024.
 #'   doi:10.1109/IJCNN60899.2024.10651192
+#' - Huang NE, Shen Z, Long SR, Wu MC, Shih HH, Zheng Q, Yen N-C, Tung CC,
+#'   Liu HH (1998). The empirical mode decomposition and the Hilbert spectrum
+#'   for nonlinear and non-stationary time series analysis. Proc. R. Soc. Lond. A,
+#'   454(1971):903-995.
 #'
 #'@export
 hanr_remd <- function(noise = 0.1, trials = 5) {

@@ -31,8 +31,10 @@
 #' print(detection[(detection$event),])
 #'
 #' @references
-#' - Huang NE, et al. (1998). The empirical mode decomposition and the Hilbert spectrum
-#'   for nonlinear and non-stationary time series analysis. Proc. Royal Society A.
+#' - Huang NE, Shen Z, Long SR, Wu MC, Shih HH, Zheng Q, Yen N-C, Tung CC,
+#'   Liu HH (1998). The empirical mode decomposition and the Hilbert spectrum
+#'   for nonlinear and non-stationary time series analysis. Proc. R. Soc. Lond. A,
+#'   454(1971):903-995.
 #'
 #'@export
 hanr_emd <- function(noise = 0.1, trials = 5) {

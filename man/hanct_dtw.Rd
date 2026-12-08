@@ -52,11 +52,12 @@ print(detection[(detection$event),])
 \itemize{
 \item Sakoe H, Chiba S (1978). Dynamic programming algorithm optimization for
 spoken word recognition. IEEE Trans. ASSP, 26(1):43-49.
+doi:10.1109/TASSP.1978.1163055
 \item Berndt DJ, Clifford J (1994). Using Dynamic Time Warping to Find Patterns
 in Time Series. KDD-94 Workshop, pp. 359-370.
 \item Petitjean F, Ketterlin A, Gancarski P (2011). A global averaging method for
 dynamic time warping, with applications to clustering. Pattern Recognition,
-44(3):678-693.
+44(3):678-693. doi:10.1016/j.patcog.2010.09.013
 \item Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
 Series. 1st ed. Cham: Springer Nature Switzerland. doi:10.1007/978-3-031-75941-3
 }

@@ -32,8 +32,9 @@
 #' @references
 #' - Engle RF (1982). Autoregressive Conditional Heteroscedasticity with Estimates of
 #'   the Variance of United Kingdom Inflation. Econometrica, 50(4):987-1007.
+#'   doi:10.2307/1912773
 #' - Bollerslev T (1986). Generalized Autoregressive Conditional Heteroskedasticity.
-#'   Journal of Econometrics, 31(3):307-327.
+#'   Journal of Econometrics, 31(3):307-327. doi:10.1016/0304-4076(86)90063-1
 #'
 #' @export
 hanr_garch <- function() {

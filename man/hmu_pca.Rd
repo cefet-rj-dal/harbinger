@@ -63,6 +63,8 @@ print(evaluation$confMatrix)
 }
 \references{
 \itemize{
-\item Jolliffe IT (2002). Principal Component Analysis. Springer.
+\item Jolliffe IT (2002). Principal Component Analysis (2nd ed.). Springer.
+\item Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
+Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
 }
 }

@@ -55,5 +55,9 @@ print(detection[(detection$event),])
 \itemize{
 \item Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
 Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
+\item Huang NE, Shen Z, Long SR, Wu MC, Shih HH, Zheng Q, Yen N-C, Tung CC,
+Liu HH (1998). The empirical mode decomposition and the Hilbert spectrum
+for nonlinear and non-stationary time series analysis. Proc. R. Soc. Lond. A,
+454(1971):903-995.
 }
 }
