@@ -27,6 +27,9 @@ criterion is met. This is a fast heuristic widely used in practice.
 
 ## References
 
+- Scott AJ, Knott M (1974). A cluster analysis method for grouping means
+  in the analysis of variance. Biometrics, 30(3):507-512.
+
 - Vostrikova L (1981). Detecting "disorder" in multidimensional random
   processes. Soviet Mathematics Doklady, 24, 55–59.
 

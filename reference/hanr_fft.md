@@ -29,6 +29,10 @@ high-pass signal. Magnitudes are summarized and thresholded using
   Detection in Time Series. In: Simpósio Brasileiro de Banco de Dados
   (SBBD). SBC, 29 Sep. 2025. doi:10.5753/sbbd.2025.247063
 
+- Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in
+  Time Series. 1st ed. Cham: Springer Nature Switzerland, 2025.
+  doi:10.1007/978-3-031-75941-3
+
 ## Examples
 
 ``` r

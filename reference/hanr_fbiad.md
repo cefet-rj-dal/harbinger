@@ -28,6 +28,10 @@ hanr_fbiad(sw_size = 30)
   the International Joint Conference on Neural Networks, 2022.
   doi:10.1109/IJCNN55064.2022.9892088
 
+- Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in
+  Time Series. 1st ed. Cham: Springer Nature Switzerland, 2025.
+  doi:10.1007/978-3-031-75941-3
+
 ## Examples
 
 ``` r

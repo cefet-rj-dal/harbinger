@@ -37,6 +37,10 @@ magnitude signal thresholded using
 - Percival DB, Walden AT (2000). Wavelet Methods for Time Series
   Analysis. Cambridge University Press.
 
+- Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in
+  Time Series. 1st ed. Cham: Springer Nature Switzerland, 2025.
+  doi:10.1007/978-3-031-75941-3
+
 ## Examples
 
 ``` r

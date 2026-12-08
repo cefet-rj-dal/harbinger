@@ -59,6 +59,10 @@ heuristics from
   forecast package for R. Journal of Statistical Software, 27(3).
   doi:10.18637/jss.v027.i03
 
+- Tashman LJ (2000). Out-of-sample tests of forecasting accuracy: an
+  analysis and review. International Journal of Forecasting,
+  16(4):437-450.
+
 ## Examples
 
 ``` r
