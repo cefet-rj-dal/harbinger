@@ -397,6 +397,8 @@ Please report bugs, questions, and feature requests at:
   : Load full dataset from mini data object
 - [`mas()`](https://cefet-rj-dal.github.io/harbinger/reference/mas.md) :
   Moving average smoothing
+- [`mit_bih_50k`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_50k.md)
+  : MIT-BIH Frozen 50,000-Observation Benchmark
 - [`mit_bih_MLII`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_MLII.md)
   : MIT-BIH Arrhythmia Database – MLII Lead
 - [`mit_bih_V1`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_V1.md)
