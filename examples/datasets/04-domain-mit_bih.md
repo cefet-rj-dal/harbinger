@@ -1,6 +1,6 @@
 ## Objective
 
-This notebook shows how to inspect the MIT-BIH Arrhythmia datasets included in Harbinger. For each ECG lead object, it loads the full dataset with `loadfulldata()`, reports how many series are available, confirms the structure, and plots the first available signal with `har_plot()`.
+This notebook shows how to inspect the MIT-BIH Arrhythmia datasets included in Harbinger. It begins with the frozen 50,000-observation benchmark used for reproducible comparisons and then presents the historical collections separated by ECG lead. For each object, it loads the full dataset with `loadfulldata()`, reports how many series are available, confirms the structure, and plots the first available signal with `har_plot()`.
 
 ## Method at a glance
 
@@ -8,7 +8,8 @@ The MIT-BIH objects are separate dataset collections by lead. This notebook help
 
 ## What you will do
 
-- load the full MIT-BIH collections for each lead
+- load the frozen 78-series, 39-subject MIT-BIH benchmark
+- load the historical MIT-BIH collections for each lead
 - count how many series are available in each object
 - inspect the signal columns and sequence metadata in the first series
 - plot a shorter preview of the first signal together with the labeled events
@@ -30,7 +31,10 @@ library(harbinger)
 
 dataset_summary <- function(x) {
   first_series <- x[[1]]
-  meta_cols <- c("idx", "event", "type", "seq", "seqlen")
+  meta_cols <- c(
+    "idx", "event", "type", "seq", "seqlen", "sample", "raw_event",
+    "raw_seq", "annotation_type", "subject"
+  )
   signal_cols <- setdiff(names(first_series), meta_cols)
   dataset_type <- if ("value" %in% names(first_series) || length(signal_cols) == 1) "univariate" else "multivariate"
   plot_column <- if ("value" %in% names(first_series)) "value" else signal_cols[1]
@@ -66,6 +70,40 @@ plot_dataset_preview <- function(info) {
 }
 ```
 
+### mit_bih_50k
+
+`mit_bih_50k` fixes the inclusive source interval from sample 50,001 to
+100,000. Its event reference contains beat annotations corrected by one sample;
+the raw annotations remain available in separate columns.
+
+
+``` r
+data(mit_bih_50k)
+mit_bih_50k <- loadfulldata(mit_bih_50k)
+stopifnot(
+  length(mit_bih_50k) == 78L,
+  length(unique(vapply(mit_bih_50k, function(x) x$subject[[1L]], character(1)))) == 39L,
+  all(vapply(mit_bih_50k, nrow, integer(1)) == 50000L)
+)
+mit_50k_info <- show_dataset(mit_bih_50k, "mit_bih_50k")
+```
+
+```
+## Dataset: mit_bih_50k
+## Number of series: 78
+## Dataset type: univariate
+## Signals in the first series: value
+## Column plotted with har_plot(): value
+## Plot preview length: 1000 observations
+```
+
+
+``` r
+plot_dataset_preview(mit_50k_info)
+```
+
+![plot of chunk unnamed-chunk-3](fig/04-domain-mit_bih/unnamed-chunk-3-1.png)
+
 ### mit_bih_MLII
 
 
@@ -98,7 +136,7 @@ mit_mlii_info <- show_dataset(mit_bih_MLII, "mit_bih_MLII")
 plot_dataset_preview(mit_mlii_info)
 ```
 
-![plot of chunk unnamed-chunk-3](fig/04-domain-mit_bih/unnamed-chunk-3-1.png)
+![plot of chunk unnamed-chunk-5](fig/04-domain-mit_bih/unnamed-chunk-5-1.png)
 
 ### mit_bih_V1
 
@@ -132,7 +170,7 @@ mit_v1_info <- show_dataset(mit_bih_V1, "mit_bih_V1")
 plot_dataset_preview(mit_v1_info)
 ```
 
-![plot of chunk unnamed-chunk-5](fig/04-domain-mit_bih/unnamed-chunk-5-1.png)
+![plot of chunk unnamed-chunk-7](fig/04-domain-mit_bih/unnamed-chunk-7-1.png)
 
 ### mit_bih_V2
 
@@ -166,7 +204,7 @@ mit_v2_info <- show_dataset(mit_bih_V2, "mit_bih_V2")
 plot_dataset_preview(mit_v2_info)
 ```
 
-![plot of chunk unnamed-chunk-7](fig/04-domain-mit_bih/unnamed-chunk-7-1.png)
+![plot of chunk unnamed-chunk-9](fig/04-domain-mit_bih/unnamed-chunk-9-1.png)
 
 ### mit_bih_V5
 
@@ -200,7 +238,7 @@ mit_v5_info <- show_dataset(mit_bih_V5, "mit_bih_V5")
 plot_dataset_preview(mit_v5_info)
 ```
 
-![plot of chunk unnamed-chunk-9](fig/04-domain-mit_bih/unnamed-chunk-9-1.png)
+![plot of chunk unnamed-chunk-11](fig/04-domain-mit_bih/unnamed-chunk-11-1.png)
 
 ## References
 

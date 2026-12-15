@@ -18,6 +18,6 @@ These collections are useful when the goal is to compare methods on widely used 
 
 After the benchmark archives, these examples show datasets whose signals come from more specific application contexts and therefore demand more careful interpretation.
 
-- [04-domain-mit_bih.md](/examples/datasets/04-domain-mit_bih.md) - MIT-BIH arrhythmia signals and ECG-oriented inspection.
+- [04-domain-mit_bih.md](/examples/datasets/04-domain-mit_bih.md) - Frozen MIT-BIH 50k benchmark plus historical lead collections and ECG-oriented inspection.
 - [05-domain-oil_3w.md](/examples/datasets/05-domain-oil_3w.md) - 3W oil-well datasets with multivariate sensor readings.
 - [06-domain-gecco.md](/examples/datasets/06-domain-gecco.md) - GECCO water-quality series for real-world anomaly analysis.
