@@ -165,7 +165,7 @@
 - [`hmo_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_sax.md)
   : Motif discovery using SAX
 - [`hmo_xsax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_xsax.md)
-  : Motif discovery using XSAX
+  : Motif discovery at a configured XSAX operating point
 - [`hmu_pca()`](https://cefet-rj-dal.github.io/harbinger/reference/hmu_pca.md)
   : Multivariate anomaly detector using PCA
 - [`ingest()`](https://cefet-rj-dal.github.io/harbinger/reference/ingest.md)
