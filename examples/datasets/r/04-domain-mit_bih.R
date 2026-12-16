@@ -52,26 +52,20 @@ mit_50k_info <- show_dataset(mit_bih_50k, "mit_bih_50k")
 
 plot_dataset_preview(mit_50k_info)
 
-data(mit_bih_MLII)
-mit_bih_MLII <- loadfulldata(mit_bih_MLII)
-mit_mlii_info <- show_dataset(mit_bih_MLII, "mit_bih_MLII")
+data(mit_bih_350k)
+stopifnot(attr(mit_bih_350k, "block_end") == 350000L, attr(mit_bih_350k, "n_events") == 92950L)
+mit_350k_info <- show_dataset(mit_bih_350k, "mit_bih_350k")
 
-plot_dataset_preview(mit_mlii_info)
+plot_dataset_preview(mit_350k_info)
 
-data(mit_bih_V1)
-mit_bih_V1 <- loadfulldata(mit_bih_V1)
-mit_v1_info <- show_dataset(mit_bih_V1, "mit_bih_V1")
+data(mit_bih_650k)
+stopifnot(attr(mit_bih_650k, "block_end") == 650000L, attr(mit_bih_650k, "n_events") == 172732L)
+mit_650k_info <- show_dataset(mit_bih_650k, "mit_bih_650k")
 
-plot_dataset_preview(mit_v1_info)
+plot_dataset_preview(mit_650k_info)
 
 data(mit_bih_V2)
 mit_bih_V2 <- loadfulldata(mit_bih_V2)
 mit_v2_info <- show_dataset(mit_bih_V2, "mit_bih_V2")
 
 plot_dataset_preview(mit_v2_info)
-
-data(mit_bih_V5)
-mit_bih_V5 <- loadfulldata(mit_bih_V5)
-mit_v5_info <- show_dataset(mit_bih_V5, "mit_bih_V5")
-
-plot_dataset_preview(mit_v5_info)

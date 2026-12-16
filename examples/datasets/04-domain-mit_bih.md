@@ -1,15 +1,15 @@
 ## Objective
 
-This notebook shows how to inspect the MIT-BIH Arrhythmia datasets included in Harbinger. It begins with the frozen 50,000-observation benchmark used for reproducible comparisons and then presents the historical collections separated by ECG lead. For each object, it loads the full dataset with `loadfulldata()`, reports how many series are available, confirms the structure, and plots the first available signal with `har_plot()`.
+This notebook presents a standardized, motif-labeled real-signal benchmark at 50k, 350k, and 650k scales. The original V2 collection remains as a historical example.
 
 ## Method at a glance
 
-The MIT-BIH objects are separate dataset collections by lead. This notebook helps the reader see how those objects are organized before building anomaly or event-detection experiments on the ECG signals. To keep the ECG plots readable, each preview is restricted to at most the first 1000 observations.
+The three benchmark objects share the same 78 ECG series and 39 independent subjects. To keep the plots readable, each preview is restricted to at most the first 1000 observations.
 
 ## What you will do
 
-- load the frozen 78-series, 39-subject MIT-BIH benchmark
-- load the historical MIT-BIH collections for each lead
+- load the 50k scientific benchmark and the 350k/650k scale benchmarks
+- inspect the retained historical V2 example
 - count how many series are available in each object
 - inspect the signal columns and sequence metadata in the first series
 - plot a shorter preview of the first signal together with the labeled events
@@ -104,7 +104,7 @@ plot_dataset_preview(mit_50k_info)
 
 ![plot of chunk unnamed-chunk-3](fig/04-domain-mit_bih/unnamed-chunk-3-1.png)
 
-### mit_bih_MLII
+### mit_bih_350k
 
 
 
@@ -113,18 +113,18 @@ plot_dataset_preview(mit_50k_info)
 
 
 ``` r
-data(mit_bih_MLII)
-mit_bih_MLII <- loadfulldata(mit_bih_MLII)
-mit_mlii_info <- show_dataset(mit_bih_MLII, "mit_bih_MLII")
+data(mit_bih_350k)
+stopifnot(attr(mit_bih_350k, "block_end") == 350000L, attr(mit_bih_350k, "n_events") == 92950L)
+mit_350k_info <- show_dataset(mit_bih_350k, "mit_bih_350k")
 ```
 
 ```
-## Dataset: mit_bih_MLII 
-## Number of series: 5 
+## Dataset: mit_bih_350k
+## Number of series: 1
 ## Dataset type: univariate 
 ## Signals in the first series: value 
 ## Column plotted with har_plot(): value 
-## Plot preview length: 1000 observations
+## Plot preview length: 30 observations
 ```
 
 
@@ -133,12 +133,17 @@ mit_mlii_info <- show_dataset(mit_bih_MLII, "mit_bih_MLII")
 
 
 ``` r
-plot_dataset_preview(mit_mlii_info)
+plot_dataset_preview(mit_350k_info)
 ```
 
 ![plot of chunk unnamed-chunk-5](fig/04-domain-mit_bih/unnamed-chunk-5-1.png)
 
-### mit_bih_V1
+
+``` r
+mit_bih_350k_full <- loadfulldata(mit_bih_350k)
+```
+
+### mit_bih_650k
 
 
 
@@ -147,18 +152,18 @@ plot_dataset_preview(mit_mlii_info)
 
 
 ``` r
-data(mit_bih_V1)
-mit_bih_V1 <- loadfulldata(mit_bih_V1)
-mit_v1_info <- show_dataset(mit_bih_V1, "mit_bih_V1")
+data(mit_bih_650k)
+stopifnot(attr(mit_bih_650k, "block_end") == 650000L, attr(mit_bih_650k, "n_events") == 172732L)
+mit_650k_info <- show_dataset(mit_bih_650k, "mit_bih_650k")
 ```
 
 ```
-## Dataset: mit_bih_V1 
-## Number of series: 5 
+## Dataset: mit_bih_650k
+## Number of series: 1
 ## Dataset type: univariate 
 ## Signals in the first series: value 
 ## Column plotted with har_plot(): value 
-## Plot preview length: 1000 observations
+## Plot preview length: 30 observations
 ```
 
 
@@ -167,10 +172,15 @@ mit_v1_info <- show_dataset(mit_bih_V1, "mit_bih_V1")
 
 
 ``` r
-plot_dataset_preview(mit_v1_info)
+plot_dataset_preview(mit_650k_info)
 ```
 
-![plot of chunk unnamed-chunk-7](fig/04-domain-mit_bih/unnamed-chunk-7-1.png)
+![plot of chunk unnamed-chunk-8](fig/04-domain-mit_bih/unnamed-chunk-8-1.png)
+
+
+``` r
+mit_bih_650k_full <- loadfulldata(mit_bih_650k)
+```
 
 ### mit_bih_V2
 
@@ -202,40 +212,6 @@ mit_v2_info <- show_dataset(mit_bih_V2, "mit_bih_V2")
 
 ``` r
 plot_dataset_preview(mit_v2_info)
-```
-
-![plot of chunk unnamed-chunk-9](fig/04-domain-mit_bih/unnamed-chunk-9-1.png)
-
-### mit_bih_V5
-
-
-
-
-
-
-
-``` r
-data(mit_bih_V5)
-mit_bih_V5 <- loadfulldata(mit_bih_V5)
-mit_v5_info <- show_dataset(mit_bih_V5, "mit_bih_V5")
-```
-
-```
-## Dataset: mit_bih_V5 
-## Number of series: 5 
-## Dataset type: univariate 
-## Signals in the first series: value 
-## Column plotted with har_plot(): value 
-## Plot preview length: 1000 observations
-```
-
-
-
-
-
-
-``` r
-plot_dataset_preview(mit_v5_info)
 ```
 
 ![plot of chunk unnamed-chunk-11](fig/04-domain-mit_bih/unnamed-chunk-11-1.png)
