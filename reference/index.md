@@ -176,16 +176,14 @@
   : Load full dataset from mini data object
 - [`mas()`](https://cefet-rj-dal.github.io/harbinger/reference/mas.md) :
   Moving average smoothing
+- [`mit_bih_350k`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_350k.md)
+  : MIT-BIH 350,000-Observation Motif Benchmark
 - [`mit_bih_50k`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_50k.md)
   : MIT-BIH Frozen 50,000-Observation Benchmark
-- [`mit_bih_MLII`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_MLII.md)
-  : MIT-BIH Arrhythmia Database – MLII Lead
-- [`mit_bih_V1`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_V1.md)
-  : MIT-BIH Arrhythmia Database – V1 Lead
+- [`mit_bih_650k`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_650k.md)
+  : MIT-BIH 650,000-Observation Motif Benchmark
 - [`mit_bih_V2`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_V2.md)
   : MIT-BIH Arrhythmia Database – V2 Lead
-- [`mit_bih_V5`](https://cefet-rj-dal.github.io/harbinger/reference/mit_bih_V5.md)
-  : MIT-BIH Arrhythmia Database – V5 Lead
 - [`nab_artificialWithAnomaly`](https://cefet-rj-dal.github.io/harbinger/reference/nab_artificialWithAnomaly.md)
   : Numenta Anomaly Benchmark (NAB) – artificialWithAnomaly
 - [`nab_realAWSCloudwatch`](https://cefet-rj-dal.github.io/harbinger/reference/nab_realAWSCloudwatch.md)
