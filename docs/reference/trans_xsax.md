@@ -1,7 +1,10 @@
 # XSAX transformation
 
-Extended SAX (XSAX) discretization using a larger alphanumeric alphabet
-for finer symbolic resolution.
+Encoding component of XSAX. It z-normalizes numeric values, partitions them
+with empirical quantiles, and maps bin ranks to fixed-width base-36 codes. The
+code width expands beyond 36 symbols so concatenation remains unambiguous.
+The complete XSAX motif method additionally adapts resolution and recurrence
+support to the observed word vocabulary.
 
 ## Usage
 
@@ -13,7 +16,7 @@ trans_xsax(alpha)
 
 - alpha:
 
-  Integer. Alphabet size (2–36).
+  Integer. Configured alphabet size (at least 2).
 
 ## Value
 

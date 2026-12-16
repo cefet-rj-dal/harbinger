@@ -1,11 +1,18 @@
-#' @title Motif discovery using XSAX
+#' @title Motif discovery at a configured XSAX operating point
 #' @description
-#' Discovers repeated subsequences (motifs) using an extended SAX (XSAX)
-#' representation that supports a larger alphanumeric alphabet.
+#' Discovers repeated subsequences using the XSAX symbolic representation.
+#' XSAX is an adaptive motif-discovery method: its canonical workflow fits
+#' preprocessing on a temporal training prefix and selects alphabet resolution
+#' and recurrence support from the observed symbolic vocabulary. This
+#' constructor preserves the original fixed operating point, specified by
+#' `a`, `w`, and `qtd`, for backward compatibility and controlled ablations.
 #'
-#' @param a Integer. Alphabet size.
+#' `trans_xsax()` is the extensible-alphabet encoding component. It is not, by
+#' itself, the complete adaptive motif-discovery method.
+#'
+#' @param a Integer. Configured alphabet size.
 #' @param w Integer. Word/window size.
-#' @param qtd Integer. Minimum number of occurrences to be classified as motifs.
+#' @param qtd Integer. Configured minimum number of occurrences.
 #' @return `hmo_xsax` object.
 #'
 #' @examples
@@ -18,7 +25,7 @@
 #' dataset <- examples_motifs$simple
 #' head(dataset)
 #'
-#' # Configure XSAX-based motif discovery
+#' # Configure a fixed XSAX operating point
 #' model <- hmo_xsax(37, 3, 3)
 #'
 #' # Fit the model

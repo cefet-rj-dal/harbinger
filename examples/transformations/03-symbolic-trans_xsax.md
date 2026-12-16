@@ -1,10 +1,10 @@
 ## Objective
 
-This notebook demonstrates `trans_xsax()`, an extended symbolic transformation for time series. The goal is to show how XSAX increases symbolic resolution relative to SAX by using a larger alphabet.
+This notebook demonstrates `trans_xsax()`, the extensible-alphabet encoding component of XSAX. It illustrates one configured resolution; complete XSAX motif discovery additionally selects alphabet resolution and recurrence support from the observed symbolic vocabulary.
 
 ## Method at a glance
 
-XSAX follows the same general idea as SAX: normalize the series and discretize it into symbols. The difference is that XSAX uses a larger alphanumeric alphabet, which allows a finer symbolic partition of the values.
+The transformer normalizes the series, partitions values with empirical quantiles, and maps bin ranks to fixed-width base-36 codes. Code width grows when the alphabet exceeds 36 symbols, preserving unambiguous word boundaries.
 
 ## What you will do
 

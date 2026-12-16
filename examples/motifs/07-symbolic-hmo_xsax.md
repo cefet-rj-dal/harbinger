@@ -1,6 +1,6 @@
 ## Objective
 
-XSAX extends SAX to a larger alphanumeric alphabet, enabling finer symbolic resolution for motif discovery. In this tutorial we:
+XSAX is an adaptive symbolic motif-discovery method whose canonical workflow selects alphabet resolution and recurrence support from the observed word vocabulary. The current `hmo_xsax(a, w, qtd)` interface exposes a fixed operating point for controlled use and backward compatibility. In this tutorial we:
 
 - Load and visualize a motif dataset
 - Configure `hmo_xsax(a, w, qtd)` and run detection
@@ -8,7 +8,7 @@ XSAX extends SAX to a larger alphanumeric alphabet, enabling finer symbolic reso
 
 ## Method at a glance
 
-XSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution. Motifs are frequent symbolic words or closely related patterns.
+XSAX uses empirical discretization and extensible fixed-width base-36 codes. Motifs are exactly recurrent symbolic words. This tutorial fixes `a` and `qtd`; the adaptive workflow treats both as properties inferred from the symbolic vocabulary.
 
 ## What you will do
 
@@ -25,7 +25,7 @@ XSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowi
 
 ### Prepare the Example
 
-This setup anchors the notebook in the specific series used to examine `hmo_xsax(a, w, qtd)`. The semantic point is the one stated above: xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution, so the raw signal needs to be visible before any fitting step hides that structure behind model output.
+This setup anchors the notebook in the series used to examine a configured XSAX operating point. Inspecting the raw signal first makes the recurrent structure visible before symbolic encoding.
 
 
 ``` r
@@ -82,7 +82,7 @@ head(dataset)
 
 ### Interpret the Result Visually
 
-This first visual pass establishes what the method should react to in the raw series. Keep the method summary in mind here, because xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution and the plot tells you whether that structure is clean, weak, local, repeated, or mixed with other effects.
+This first visual pass shows whether recurrent structure is clean, weak, local, or mixed with other effects before XSAX constructs symbolic words.
 
 
 ``` r
@@ -100,7 +100,7 @@ har_plot(harbinger(), dataset$serie)
 
 ### Configure the Method
 
-The choices below turn the central modeling idea into concrete parameters. They matter because xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution, so each argument controls how strongly the method will emphasize that pattern when it later produces motif candidates.
+The choices below define one controlled XSAX operating point. Alphabet size sets symbolic resolution, word size sets temporal context, and `qtd` sets fixed recurrence support.
 
 
 ``` r

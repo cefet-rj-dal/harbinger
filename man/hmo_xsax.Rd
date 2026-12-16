@@ -2,23 +2,30 @@
 % Please edit documentation in R/hmo_xsax.R
 \name{hmo_xsax}
 \alias{hmo_xsax}
-\title{Motif discovery using XSAX}
+\title{Motif discovery at a configured XSAX operating point}
 \usage{
 hmo_xsax(a, w, qtd)
 }
 \arguments{
-\item{a}{Integer. Alphabet size.}
+\item{a}{Integer. Configured alphabet size.}
 
 \item{w}{Integer. Word/window size.}
 
-\item{qtd}{Integer. Minimum number of occurrences to be classified as motifs.}
+\item{qtd}{Integer. Configured minimum number of occurrences.}
 }
 \value{
 \code{hmo_xsax} object.
 }
 \description{
-Discovers repeated subsequences (motifs) using an extended SAX (XSAX)
-representation that supports a larger alphanumeric alphabet.
+Discovers repeated subsequences using the XSAX symbolic representation.
+XSAX is an adaptive motif-discovery method: its canonical workflow fits
+preprocessing on a temporal training prefix and selects alphabet resolution
+and recurrence support from the observed symbolic vocabulary. This
+constructor preserves the original fixed operating point, specified by
+\code{a}, \code{w}, and \code{qtd}, for backward compatibility and controlled ablations.
+
+\code{trans_xsax()} is the extensible-alphabet encoding component. It is not, by
+itself, the complete adaptive motif-discovery method.
 }
 \examples{
 library(daltoolbox)
@@ -30,7 +37,7 @@ data(examples_motifs)
 dataset <- examples_motifs$simple
 head(dataset)
 
-# Configure XSAX-based motif discovery
+# Configure a fixed XSAX operating point
 model <- hmo_xsax(37, 3, 3)
 
 # Fit the model
