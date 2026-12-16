@@ -515,28 +515,6 @@
 "ucr_power_demand"
 
 
-#' @name mit_bih_V2
-#' @title MIT-BIH Arrhythmia Database – V2 Lead
-#' @description
-#' Data collection with real-world time-series.
-#'     MIT-BIH Arrhythmia Database (MIT-BIH).
-#'     See \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}
-#'     for detailed guidance on using this package and the other datasets available in it.
-#'     Labels available? Yes
-#' @docType data
-#' @details This package ships a mini version of the dataset. Use loadfulldata() to download and load the full dataset from the URL stored in attr(url).
-#' @usage data(mit_bih_V2)
-#' @format A list of time series from the V2 sensor of the MIT-BIH Arrhythmia Database.
-#' @keywords datasets
-#' @references MIT-BIH Arrhythmia Database (MIT-BIH). See also: Moody, G. B., & Mark, R. G. (2001).
-#'     The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine, 20(3), 45–50.
-#' @source \doi{10.1109/51.932724}
-#' @examples
-#' data(mit_bih_V2)
-#' data <- mit_bih_V2[[1]]
-#' series <- data$value
-"mit_bih_V2"
-
 #' @name mit_bih_50k
 #' @title MIT-BIH Frozen 50,000-Observation Benchmark
 #' @description

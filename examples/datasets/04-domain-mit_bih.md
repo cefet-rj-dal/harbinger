@@ -182,40 +182,6 @@ plot_dataset_preview(mit_650k_info)
 mit_bih_650k_full <- loadfulldata(mit_bih_650k)
 ```
 
-### mit_bih_V2
-
-
-
-
-
-
-
-``` r
-data(mit_bih_V2)
-mit_bih_V2 <- loadfulldata(mit_bih_V2)
-mit_v2_info <- show_dataset(mit_bih_V2, "mit_bih_V2")
-```
-
-```
-## Dataset: mit_bih_V2 
-## Number of series: 4 
-## Dataset type: univariate 
-## Signals in the first series: value 
-## Column plotted with har_plot(): value 
-## Plot preview length: 1000 observations
-```
-
-
-
-
-
-
-``` r
-plot_dataset_preview(mit_v2_info)
-```
-
-![plot of chunk unnamed-chunk-11](fig/04-domain-mit_bih/unnamed-chunk-11-1.png)
-
 ## References
 
 - Moody, G. B., Mark, R. G. (2001). The impact of the MIT-BIH Arrhythmia Database.

@@ -63,9 +63,3 @@ stopifnot(attr(mit_bih_650k, "block_end") == 650000L, attr(mit_bih_650k, "n_even
 mit_650k_info <- show_dataset(mit_bih_650k, "mit_bih_650k")
 
 plot_dataset_preview(mit_650k_info)
-
-data(mit_bih_V2)
-mit_bih_V2 <- loadfulldata(mit_bih_V2)
-mit_v2_info <- show_dataset(mit_bih_V2, "mit_bih_V2")
-
-plot_dataset_preview(mit_v2_info)
