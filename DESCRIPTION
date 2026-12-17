@@ -35,7 +35,6 @@ Depends: R (>= 4.1.0)
 Imports: 
   tspredit,
   daltoolbox,
-  daltoolboxdp,
   ggplot2,
   RcppHungarian,
   dplyr, 
@@ -44,6 +43,7 @@ Imports:
   stringr,
   zoo
 Suggests:
+  daltoolboxdp,
   reticulate,
   testthat (>= 3.0.0)
 Config/testthat/edition: 3

@@ -84,7 +84,8 @@ hmo_lemod <- function(sw = 30L, r = 0.6, t = 0.3,
     stop("t must be in (0, 1]", call. = FALSE)
   }
   if (is.null(autoencoder)) {
-    if (!"autoenc_pca_e" %in% getNamespaceExports("daltoolboxdp")) {
+    if (!requireNamespace("daltoolboxdp", quietly = TRUE) ||
+        !"autoenc_pca_e" %in% getNamespaceExports("daltoolboxdp")) {
       stop(
         "daltoolboxdp (>= 1.12.767) with autoenc_pca_e() is required for default hmo_lemod()",
         call. = FALSE
