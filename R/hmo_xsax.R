@@ -34,6 +34,7 @@
 #'   and attaches selection details as the `xsax_diagnostics` attribute.
 #'
 #' @examples
+#' library(daltoolbox)
 #' data(examples_motifs)
 #' serie <- examples_motifs$simple$serie
 #'
@@ -118,6 +119,7 @@ fit.hmo_xsax <- function(obj, serie, ...) {
   }, numeric(1L))
   candidates <- data.frame(i = seq_along(words), seq = words, entropy = entropy,
                            stringsAsFactors = FALSE)
+  total_count <- NULL
   ranking <- candidates |>
     dplyr::group_by(seq) |>
     dplyr::summarise(total_count = dplyr::n(), entropy = mean(entropy),

@@ -180,6 +180,7 @@
     i = seq_along(words), seq = words, entropy = entropy,
     stringsAsFactors = FALSE
   )
+  total_count <- NULL
   ranking <- candidates |>
     dplyr::group_by(seq) |>
     dplyr::summarise(total_count = dplyr::n(), entropy = mean(entropy),

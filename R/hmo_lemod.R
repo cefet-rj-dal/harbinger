@@ -23,8 +23,8 @@
 #' @param r Numeric in `(0,1)`. Compression ratio; the latent width is
 #'   `round(sw * (1-r))`.
 #' @param t Numeric in `(0,1]`. Initial temporal fraction used for training.
-#' @param autoencoder Function. DAL-compatible encoder constructor. Defaults to
-#'   `daltoolboxdp::autoenc_pca_e`.
+#' @param autoencoder Optional function. DAL-compatible encoder constructor.
+#'   When `NULL` (default), uses `daltoolboxdp::autoenc_pca_e`.
 #' @param autoencoder_args Named list passed to `autoencoder`. Use it, for
 #'   example, to set `device = "cuda"` or iterative-training options.
 #' @param latent_adapter Function applied to the encoder output. It must return
@@ -68,7 +68,7 @@
 #'
 #' @export
 hmo_lemod <- function(sw = 30L, r = 0.6, t = 0.3,
-                      autoencoder = daltoolboxdp::autoenc_pca_e,
+                      autoencoder = NULL,
                       autoencoder_args = list(), latent_adapter = identity,
                       alphabet_candidates = 40:5, collision_floor = 0.10,
                       qtd = 2L, false_motif_budget = 10,
@@ -82,6 +82,18 @@ hmo_lemod <- function(sw = 30L, r = 0.6, t = 0.3,
   }
   if (!is.numeric(t) || length(t) != 1L || t <= 0 || t > 1) {
     stop("t must be in (0, 1]", call. = FALSE)
+  }
+  if (is.null(autoencoder)) {
+    if (!"autoenc_pca_e" %in% getNamespaceExports("daltoolboxdp")) {
+      stop(
+        "daltoolboxdp (>= 1.12.767) with autoenc_pca_e() is required for default hmo_lemod()",
+        call. = FALSE
+      )
+    }
+    autoencoder <- getExportedValue("daltoolboxdp", "autoenc_pca_e")
+    autoencoder_name <- "daltoolboxdp::autoenc_pca_e"
+  } else {
+    autoencoder_name <- paste(deparse(substitute(autoencoder)), collapse = "")
   }
   if (!is.function(autoencoder) || !is.list(autoencoder_args) ||
       !is.function(latent_adapter)) {
@@ -101,7 +113,7 @@ hmo_lemod <- function(sw = 30L, r = 0.6, t = 0.3,
   obj$w <- as.integer(round(sw * (1 - r)))
   obj$t <- as.numeric(t)
   obj$autoencoder <- autoencoder
-  obj$autoencoder_name <- paste(deparse(substitute(autoencoder)), collapse = "")
+  obj$autoencoder_name <- autoencoder_name
   obj$autoencoder_args <- autoencoder_args
   obj$latent_adapter <- latent_adapter
   obj$alphabet_candidates <- candidates

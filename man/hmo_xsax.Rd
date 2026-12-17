@@ -61,6 +61,7 @@ temporal fitting, adaptive resolution, probabilistic support calibration,
 overlap exclusion, and non-maximum suppression.
 }
 \examples{
+library(daltoolbox)
 data(examples_motifs)
 serie <- examples_motifs$simple$serie
 

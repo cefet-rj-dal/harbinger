@@ -20,6 +20,7 @@ test_that("fixed XSAX remains available", {
 })
 
 test_that("LEMOD is one configurable class with PCA as default", {
+  skip_if_not_installed("daltoolboxdp", minimum_version = "1.12.767")
   model <- hmo_lemod()
   expect_s3_class(model, "hmo_lemod")
   expect_identical(model$autoencoder, daltoolboxdp::autoenc_pca_e)
@@ -28,6 +29,7 @@ test_that("LEMOD is one configurable class with PCA as default", {
 
 test_that("default LEMOD produces deterministic PCA diagnostics", {
   skip_if_not_installed("daltoolboxdp", minimum_version = "1.12.767")
+  skip_if_not_installed("reticulate")
   skip_if_not(reticulate::py_module_available("pydaltoolboxdp"),
               "pydaltoolboxdp is unavailable in the reticulate environment")
   pattern <- sin(seq(0, 2 * pi, length.out = 31L)[-31L])

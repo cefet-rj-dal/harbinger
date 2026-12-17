@@ -8,7 +8,7 @@ hmo_lemod(
   sw = 30L,
   r = 0.6,
   t = 0.3,
-  autoencoder = daltoolboxdp::autoenc_pca_e,
+  autoencoder = NULL,
   autoencoder_args = list(),
   latent_adapter = identity,
   alphabet_candidates = 40:5,
@@ -28,8 +28,8 @@ hmo_lemod(
 
 \item{t}{Numeric in \verb{(0,1]}. Initial temporal fraction used for training.}
 
-\item{autoencoder}{Function. DAL-compatible encoder constructor. Defaults to
-\code{daltoolboxdp::autoenc_pca_e}.}
+\item{autoencoder}{Optional function. DAL-compatible encoder constructor.
+When \code{NULL} (default), uses \code{daltoolboxdp::autoenc_pca_e}.}
 
 \item{autoencoder_args}{Named list passed to \code{autoencoder}. Use it, for
 example, to set \code{device = "cuda"} or iterative-training options.}
