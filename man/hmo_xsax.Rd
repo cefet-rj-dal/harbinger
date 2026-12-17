@@ -2,52 +2,76 @@
 % Please edit documentation in R/hmo_xsax.R
 \name{hmo_xsax}
 \alias{hmo_xsax}
-\title{Motif discovery at a configured XSAX operating point}
+\title{Adaptive XSAX motif discovery}
 \usage{
-hmo_xsax(a, w, qtd)
+hmo_xsax(
+  a = NULL,
+  w = 12L,
+  qtd = NULL,
+  t = 0.3,
+  alphabet_candidates = 40:5,
+  collision_floor = 0.1,
+  false_motif_budget = 10,
+  exclusion_radius = w,
+  nms_radius = w
+)
 }
 \arguments{
-\item{a}{Integer. Configured alphabet size.}
+\item{a}{Optional integer. Fixed alphabet size. \code{NULL} (default) enables
+collision-based alphabet selection.}
 
-\item{w}{Integer. Word/window size.}
+\item{w}{Integer. Symbolic word/window size.}
 
-\item{qtd}{Integer. Configured minimum number of occurrences.}
+\item{qtd}{Optional integer. Fixed minimum support. \code{NULL} (default) enables
+occupancy-budget calibration.}
+
+\item{t}{Numeric. Fraction of the initial series used to fit normalization
+and empirical quantile breakpoints.}
+
+\item{alphabet_candidates}{Integer vector evaluated from largest to smallest.}
+
+\item{collision_floor}{Numeric in \verb{[0,1)}. Minimum exact-word collision rate.}
+
+\item{false_motif_budget}{Non-negative numeric. Maximum expected number of
+false recurrent words under the occupancy model.}
+
+\item{exclusion_radius, nms_radius}{Non-negative integer temporal radii used
+for group exclusion and final non-maximum suppression. Defaults to \code{w}.}
 }
 \value{
-\code{hmo_xsax} object.
+An \code{hmo_xsax} object. \code{detect()} returns the common Harbinger table
+and attaches selection details as the \code{xsax_diagnostics} attribute.
 }
 \description{
-Discovers repeated subsequences using the XSAX symbolic representation.
-XSAX is an adaptive motif-discovery method: its canonical workflow fits
-preprocessing on a temporal training prefix and selects alphabet resolution
-and recurrence support from the observed symbolic vocabulary. This
-constructor preserves the original fixed operating point, specified by
-\code{a}, \code{w}, and \code{qtd}, for backward compatibility and controlled ablations.
+Discovers repeated subsequences by selecting symbolic resolution from exact
+word collisions and recurrence support from an occupancy model. Preprocessing
+is fitted only on an initial temporal prefix. Supplying both \code{a} and \code{qtd}
+reproduces the legacy fixed XSAX operating point.
+}
+\details{
+The adaptive procedure evaluates \code{alphabet_candidates} from the finest to the
+coarsest resolution and retains the first alphabet whose collision rate is at
+least \code{collision_floor}. It then estimates an effective vocabulary with the
+singleton/doubleton estimator and chooses the smallest recurrence support for
+which the expected number of false motifs does not exceed
+\code{false_motif_budget}. Labels are never used during fitting or selection.
 
-\code{trans_xsax()} is the extensible-alphabet encoding component. It is not, by
-itself, the complete adaptive motif-discovery method.
+\code{trans_xsax()} remains the symbolic encoding component. \code{hmo_xsax()} adds
+temporal fitting, adaptive resolution, probabilistic support calibration,
+overlap exclusion, and non-maximum suppression.
 }
 \examples{
-library(daltoolbox)
-
-# Load motif example data
 data(examples_motifs)
+serie <- examples_motifs$simple$serie
 
-# Use a simple sequence example
-dataset <- examples_motifs$simple
-head(dataset)
+# Canonical adaptive XSAX
+model <- fit(hmo_xsax(w = 3), serie)
+detection <- detect(model, serie)
+attr(detection, "xsax_diagnostics")$selected_alphabet
 
-# Configure a fixed XSAX operating point
-model <- hmo_xsax(37, 3, 3)
-
-# Fit the model
-model <- fit(model, dataset$serie)
-
-# Run detection
-detection <- detect(model, dataset$serie)
-
-# Show detected motifs
-print(detection[(detection$event),])
+# Backward-compatible fixed operating point
+fixed <- fit(hmo_xsax(a = 37, w = 3, qtd = 3), serie)
+detect(fixed, serie)
 
 }
 \references{
@@ -55,7 +79,9 @@ print(detection[(detection$event),])
 \item Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of time series,
 with implications for streaming algorithms. Data Mining and Knowledge Discovery 15,
 107-144. doi:10.1007/s10618-007-0064-z
-\item Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
-Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3
+\item Chao A (1984). Nonparametric estimation of the number of classes in a population.
+Scandinavian Journal of Statistics 11(4), 265-270.
+\item Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time Series.
+Springer Nature Switzerland. doi:10.1007/978-3-031-75941-3
 }
 }

@@ -1,14 +1,14 @@
 ## Objective
 
-XSAX is an adaptive symbolic motif-discovery method whose canonical workflow selects alphabet resolution and recurrence support from the observed word vocabulary. The current `hmo_xsax(a, w, qtd)` interface exposes a fixed operating point for controlled use and backward compatibility. In this tutorial we:
+XSAX adaptively selects an alphanumeric resolution and recurrence support from the observed symbolic vocabulary. In this tutorial we:
 
 - Load and visualize a motif dataset
-- Configure `hmo_xsax(a, w, qtd)` and run detection
+- Configure adaptive `hmo_xsax(w)` and run detection
 - Inspect and evaluate motif occurrences
 
 ## Method at a glance
 
-XSAX uses empirical discretization and extensible fixed-width base-36 codes. Motifs are exactly recurrent symbolic words. This tutorial fixes `a` and `qtd`; the adaptive workflow treats both as properties inferred from the symbolic vocabulary.
+XSAX fits empirical breakpoints on an initial temporal prefix, selects the finest alphabet meeting an exact-word collision floor, and calibrates support with an occupancy model. Motifs are exactly recurrent symbolic words.
 
 ## What you will do
 
@@ -25,7 +25,7 @@ XSAX uses empirical discretization and extensible fixed-width base-36 codes. Mot
 
 ### Prepare the Example
 
-This setup anchors the notebook in the series used to examine a configured XSAX operating point. Inspecting the raw signal first makes the recurrent structure visible before symbolic encoding.
+This setup anchors the notebook in the specific series used to examine `hmo_xsax(a, w, qtd)`. The semantic point is the one stated above: xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution, so the raw signal needs to be visible before any fitting step hides that structure behind model output.
 
 
 ``` r
@@ -82,7 +82,7 @@ head(dataset)
 
 ### Interpret the Result Visually
 
-This first visual pass shows whether recurrent structure is clean, weak, local, or mixed with other effects before XSAX constructs symbolic words.
+This first visual pass establishes what the method should react to in the raw series. Keep the method summary in mind here, because xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution and the plot tells you whether that structure is clean, weak, local, repeated, or mixed with other effects.
 
 
 ``` r
@@ -100,12 +100,12 @@ har_plot(harbinger(), dataset$serie)
 
 ### Configure the Method
 
-The choices below define one controlled XSAX operating point. Alphabet size sets symbolic resolution, word size sets temporal context, and `qtd` sets fixed recurrence support.
+The choices below turn the central modeling idea into concrete parameters. They matter because xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution, so each argument controls how strongly the method will emphasize that pattern when it later produces motif candidates.
 
 
 ``` r
-# Configure XSAX motif discovery (alphabet=37, word=3, min occurrences=3)
-model <- hmo_xsax(37, 3, 3)
+# Configure canonical adaptive XSAX with word size 3
+model <- hmo_xsax(w = 3)
 ```
 
 
@@ -131,6 +131,17 @@ This is the moment where the notebook tests its central assumption on actual dat
 ``` r
 # Run motif discovery
 detection <- detect(model, dataset$serie)
+
+# Inspect the selected operating point
+attr(detection, "xsax_diagnostics")[c("selected_alphabet", "selected_qtd")]
+```
+
+```
+## $selected_alphabet
+## [1] 40
+## 
+## $selected_qtd
+## [1] 2
 ```
 
 
@@ -142,10 +153,15 @@ print(detection |> dplyr::filter(event == TRUE))
 ```
 
 ```
-##   idx event  type    seq seqlen
-## 1  25  TRUE motif 0N0P0R      3
-## 2  50  TRUE motif 0N0P0R      3
-## 3  75  TRUE motif 0N0P0R      3
+##   idx event  type    seq seqlen  entropy
+## 1  25  TRUE motif 0Z1113      3 1.584963
+## 2  30  TRUE motif 0V0S0O      3 1.584963
+## 3  50  TRUE motif 0Z1113      3 1.584963
+## 4  54  TRUE motif 131313      3 0.000000
+## 5  58  TRUE motif 0V0S0O      3 1.584963
+## 6  71  TRUE motif 131313      3 0.000000
+## 7  79  TRUE motif 131313      3 0.000000
+## 8  93  TRUE motif 131313      3 0.000000
 ```
 
 
@@ -168,8 +184,8 @@ print(evaluation$confMatrix)
 ```
 ##           event      
 ## detection TRUE  FALSE
-## TRUE      3     0    
-## FALSE     0     98
+## TRUE      2     6    
+## FALSE     1     92
 ```
 
 

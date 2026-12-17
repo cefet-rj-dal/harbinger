@@ -9,7 +9,7 @@ aggregated wavelet detail coefficients indicate unusual energy."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">harbinger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.717</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.707</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,14 +58,20 @@ aggregated wavelet detail coefficients indicate unusual energy.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The series is decomposed with MODWT and detail bands are aggregated to
-compute a magnitude signal that is thresholded using <code><a href="harutils.html">harutils()</a></code>.</p>
+    <p>The series is decomposed with a native Maximal Overlap Discrete Wavelet
+Transform (MODWT, Percival &amp; Walden, 2000) aligned with <code>tspredit</code> /
+<code>pytspredit.wavelet</code>, and detail bands are aggregated to compute a magnitude
+signal thresholded using <code><a href="harutils.html">harutils()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
 
 <ul><li><p>Mallat S (1989). A theory for multiresolution signal decomposition: The wavelet
-representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674–693.</p></li>
+representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 11(7):674-693.</p></li>
+<li><p>Percival DB, Walden AT (2000). Wavelet Methods for Time Series Analysis.
+Cambridge University Press.</p></li>
+<li><p>Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. 1st ed.
+Cham: Springer Nature Switzerland, 2025. doi:10.1007/978-3-031-75941-3</p></li>
 </ul></div>
 
     <div class="section level2">
@@ -107,11 +113,11 @@ representation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Eduardo Ogasawara, Antonio Castro, Antonio Mello, Ellen Paixão, Fernando Fraga, Heraldo Borges, Igor Andrade, Isabele Rocha, Janio Lima, Jessica Souza, Lais Baroni, Lucas Tavares, Michel Reis, Rebecca Salles.</p>
+  <p>Developed by Eduardo Ogasawara, Anthony Heimlich, Antonio Castro, Antonio Mello, Ellen Paixão, Fernando Fraga, Gabriel Giuliano, Heraldo Borges, Igor Andrade, Isabele Rocha, Janio Lima, Jessica Souza, Lais Baroni, Lucas Tavares, Michel Reis, Rebecca Salles.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

@@ -1,14 +1,14 @@
 ## Objective
 
-XSAX extends SAX to a larger alphanumeric alphabet, enabling finer symbolic resolution for motif discovery. In this tutorial we:
+XSAX adaptively selects an alphanumeric resolution and recurrence support from the observed symbolic vocabulary. In this tutorial we:
 
 - Load and visualize a motif dataset
-- Configure `hmo_xsax(a, w, qtd)` and run detection
+- Configure adaptive `hmo_xsax(w)` and run detection
 - Inspect and evaluate motif occurrences
 
 ## Method at a glance
 
-XSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution. Motifs are frequent symbolic words or closely related patterns.
+XSAX fits empirical breakpoints on an initial temporal prefix, selects the finest alphabet meeting an exact-word collision floor, and calibrates support with an occupancy model. Motifs are exactly recurrent symbolic words.
 
 ## What you will do
 
@@ -86,8 +86,8 @@ har_plot(harbinger(), dataset$serie)
 The choices below turn the central modeling idea into concrete parameters. They matter because xSAX motif discovery: XSAX extends SAX to a larger alphanumeric alphabet, allowing finer symbolic resolution, so each argument controls how strongly the method will emphasize that pattern when it later produces motif candidates.
 
 ```{r}
-# Configure XSAX motif discovery (alphabet=37, word=3, min occurrences=3)
-model <- hmo_xsax(37, 3, 3)
+# Configure canonical adaptive XSAX with word size 3
+model <- hmo_xsax(w = 3)
 ```
 
 
@@ -111,6 +111,9 @@ This is the moment where the notebook tests its central assumption on actual dat
 ```{r}
 # Run motif discovery
 detection <- detect(model, dataset$serie)
+
+# Inspect the selected operating point
+attr(detection, "xsax_diagnostics")[c("selected_alphabet", "selected_qtd")]
 ```
 
 

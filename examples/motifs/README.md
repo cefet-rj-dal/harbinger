@@ -19,7 +19,11 @@ Start here if the goal is to learn motif discovery from a distance-based subsequ
 Then move to symbolic methods, where repeated behavior is expressed through discretized patterns instead of direct numeric distance.
 
 - [06-symbolic-hmo_sax.md](/examples/motifs/06-symbolic-hmo_sax.md) - `hmo_sax()`: motif discovery over SAX codes.
-- [07-symbolic-hmo_xsax.md](/examples/motifs/07-symbolic-hmo_xsax.md) - `hmo_xsax()`: motif discovery over XSAX codes.
+- [07-symbolic-hmo_xsax.md](/examples/motifs/07-symbolic-hmo_xsax.md) - `hmo_xsax()`: adaptive motif discovery over XSAX codes.
+
+## Latent-Encoding Methods
+
+- [10-latent-hmo_lemod.md](/examples/motifs/10-latent-hmo_lemod.md) - `hmo_lemod()`: configurable latent-encoding motif discovery (defaulting to `daltoolboxdp::autoenc_pca_e()`).
 
 ## Discord Analysis
 

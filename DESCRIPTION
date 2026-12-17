@@ -1,6 +1,6 @@
 Package: harbinger
 Title: A Unified Time Series Event Detection Framework
-Version: 2.2.787
+Version: 2.3.717
 Author: Eduardo Ogasawara [aut, ths, cre] (ORCID: <https://orcid.org/0000-0002-0466-0626>), Anthony Heimlich [aut], Antonio Castro [aut], Antonio Mello [aut], Diego Carvalho [ctb], Eduardo Bezerra [ctb], Ellen Paixão [aut], Fernando Fraga [aut], Gabriel Giuliano [aut], Heraldo Borges [aut], Igor Andrade [aut], Isabele Rocha [aut], Janio Lima [aut], Jessica Souza [aut], Lais Baroni [aut], Lucas Tavares [aut], Michel Reis [aut], Rebecca Salles [aut], UFCIRJ [cph]
 Maintainer: Eduardo Ogasawara <eogasawara@ieee.org>
 Authors@R: 
@@ -35,6 +35,7 @@ Depends: R (>= 4.1.0)
 Imports: 
   tspredit,
   daltoolbox,
+  daltoolboxdp,
   ggplot2,
   RcppHungarian,
   dplyr, 
@@ -42,4 +43,7 @@ Imports:
   stats,
   stringr,
   zoo
+Suggests:
+  testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

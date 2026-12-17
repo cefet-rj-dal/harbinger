@@ -94,7 +94,7 @@ The [examples](https://github.com/cefet-rj-dal/harbinger/tree/master/examples/) 
 - Unified abstractions for event detectors, transformations, ensembles, evaluators, online sessions, and data sources.
 - Anomaly detection through statistical, residual, machine-learning, clustering, discord, ensemble, autoencoder, and multivariate approaches.
 - Change-point detection through single-break, multiple-break, structural-break, probabilistic, volatility, streaming, and online approaches.
-- Motif and discord discovery using Matrix Profile and symbolic representations.
+- Motif and discord discovery using Matrix Profile, adaptive XSAX, and LEMOD with a configurable autoencoder representation (PCA by default).
 - Time series transformations including moving average smoothing, SAX, and extended SAX.
 - Event-oriented visualization and evaluation, including strict and soft evaluation protocols.
 - Online execution abstractions for simulated, dataframe, callback, and Kafka-oriented sources.

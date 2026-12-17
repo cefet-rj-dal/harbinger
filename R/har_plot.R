@@ -5,15 +5,17 @@ motifs_seqs <- function(detection) {
     hasMotif <- !is.null(detection$seq)
     if (hasMotif) {
       iMotif <- rep(FALSE, n)
-      posMotif <- !is.na(detection$seq)
+      posMotif <- !is.na(detection$seq) & nzchar(as.character(detection$seq)) &
+        !is.na(detection$seqlen) & detection$seqlen > 0
       dMotif <- data.frame(start = (1:n)[posMotif], length = detection$seqlen[posMotif])
       repeat {
         if (nrow(dMotif) == 0)
           break
-        iMotif[dMotif$start] <- TRUE
+        valid <- dMotif$start >= 1 & dMotif$start <= n
+        iMotif[dMotif$start[valid]] <- TRUE
         dMotif$start <- dMotif$start + 1
         dMotif$length <- dMotif$length - 1
-        dMotif <- dMotif[dMotif$length > 0,]
+        dMotif <- dMotif[!is.na(dMotif$length) & dMotif$length > 0 & dMotif$start <= n, , drop = FALSE]
       }
     }
   }

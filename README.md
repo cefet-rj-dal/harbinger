@@ -124,8 +124,8 @@ collection includes thematic subcollections:
 - Change-point detection through single-break, multiple-break,
   structural-break, probabilistic, volatility, streaming, and online
   approaches.
-- Motif and discord discovery using Matrix Profile and symbolic
-  representations.
+- Motif and discord discovery using Matrix Profile, adaptive XSAX, and
+  LEMOD with a configurable autoencoder representation (PCA by default).
 - Time series transformations including moving average smoothing, SAX,
   and extended SAX.
 - Event-oriented visualization and evaluation, including strict and soft

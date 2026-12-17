@@ -16,8 +16,8 @@ head(dataset)
 # Plot the raw time series
 har_plot(harbinger(), dataset$serie)
 
-# Configure XSAX motif discovery (alphabet=37, word=3, min occurrences=3)
-model <- hmo_xsax(37, 3, 3)
+# Configure canonical adaptive XSAX with word size 3
+model <- hmo_xsax(w = 3)
 
 # Fit the detector (learns binning thresholds)
 set_example_seed()
@@ -25,6 +25,9 @@ model <- fit(model, dataset$serie)
 
 # Run motif discovery
 detection <- detect(model, dataset$serie)
+
+# Inspect the selected operating point
+attr(detection, "xsax_diagnostics")[c("selected_alphabet", "selected_qtd")]
 
 # Show detected motif starts
 print(detection |> dplyr::filter(event == TRUE))
