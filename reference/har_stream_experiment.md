@@ -93,6 +93,6 @@ experiment$summary
 #> 1                            0                          0
 #> 2                            0                          0
 #>   median_detection_lag_batches mean_batch_time_sec accuracy precision recall F1
-#> 1                            0               5e-03       NA        NA     NA NA
-#> 2                            0               5e-04       NA        NA     NA NA
+#> 1                            0         0.005333333       NA        NA     NA NA
+#> 2                            0         0.000500000       NA        NA     NA NA
 ```
