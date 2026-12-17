@@ -115,8 +115,8 @@ collection includes thematic subcollections:
 - Change-point detection through single-break, multiple-break,
   structural-break, probabilistic, volatility, streaming, and online
   approaches.
-- Motif and discord discovery using Matrix Profile and symbolic
-  representations.
+- Motif and discord discovery using Matrix Profile, adaptive XSAX, and
+  LEMOD with a configurable autoencoder representation (PCA by default).
 - Time series transformations including moving average smoothing, SAX,
   and extended SAX.
 - Event-oriented visualization and evaluation, including strict and soft
@@ -381,12 +381,14 @@ Please report bugs, questions, and feature requests at:
   : Discord discovery using Matrix Profile (Keogh++ STOMP)
 - [`hdis_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/hdis_sax.md)
   : Discord discovery using SAX
+- [`hmo_lemod()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_lemod.md)
+  : LEMOD latent-encoding motif discovery
 - [`hmo_mp()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_mp.md)
   : Motif discovery using Matrix Profile (Keogh++ STOMP)
 - [`hmo_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_sax.md)
   : Motif discovery using SAX
 - [`hmo_xsax()`](https://cefet-rj-dal.github.io/harbinger/reference/hmo_xsax.md)
-  : Motif discovery at a configured XSAX operating point
+  : Adaptive XSAX motif discovery
 - [`hmu_pca()`](https://cefet-rj-dal.github.io/harbinger/reference/hmu_pca.md)
   : Multivariate anomaly detector using PCA
 - [`ingest()`](https://cefet-rj-dal.github.io/harbinger/reference/ingest.md)
