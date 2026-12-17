@@ -51,7 +51,7 @@ autoencoder <code>daltoolboxdp::autoenc_pca_e()</code>.</p>
 <span>  sw <span class="op">=</span> <span class="fl">30L</span>,</span>
 <span>  r <span class="op">=</span> <span class="fl">0.6</span>,</span>
 <span>  t <span class="op">=</span> <span class="fl">0.3</span>,</span>
-<span>  autoencoder <span class="op">=</span> <span class="fu">daltoolboxdp</span><span class="fu">::</span><span class="va">autoenc_pca_e</span>,</span>
+<span>  autoencoder <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  autoencoder_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  latent_adapter <span class="op">=</span> <span class="va">identity</span>,</span>
 <span>  alphabet_candidates <span class="op">=</span> <span class="fl">40</span><span class="op">:</span><span class="fl">5</span>,</span>
@@ -82,8 +82,8 @@ autoencoder <code>daltoolboxdp::autoenc_pca_e()</code>.</p>
 
 
 <dt id="arg-autoencoder">autoencoder<a class="anchor" aria-label="anchor" href="#arg-autoencoder"></a></dt>
-<dd><p>Function. DAL-compatible encoder constructor. Defaults to
-<code>daltoolboxdp::autoenc_pca_e</code>.</p></dd>
+<dd><p>Optional function. DAL-compatible encoder constructor.
+When <code>NULL</code> (default), uses <code>daltoolboxdp::autoenc_pca_e</code>.</p></dd>
 
 
 <dt id="arg-autoencoder-args">autoencoder_args<a class="anchor" aria-label="anchor" href="#arg-autoencoder-args"></a></dt>

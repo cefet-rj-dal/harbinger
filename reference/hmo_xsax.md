@@ -98,6 +98,7 @@ exclusion, and non-maximum suppression.
 ## Examples
 
 ``` r
+library(daltoolbox)
 data(examples_motifs)
 serie <- examples_motifs$simple$serie
 
