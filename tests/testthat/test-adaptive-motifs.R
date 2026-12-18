@@ -28,6 +28,7 @@ test_that("LEMOD is one configurable class with PCA as default", {
 })
 
 test_that("default LEMOD produces deterministic PCA diagnostics", {
+  skip_on_cran()
   skip_if_not_installed("daltoolboxdp", minimum_version = "1.12.767")
   skip_if_not_installed("reticulate")
   skip_if_not(reticulate::py_module_available("pydaltoolboxdp"),
