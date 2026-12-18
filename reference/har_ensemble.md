@@ -44,8 +44,7 @@ head(dataset)
 #> 6 0.3153224 FALSE
 
 # Configure an ensemble of detectors
-model <- har_ensemble(hanr_arima(), hanr_arima(), hanr_arima())
-# model <- har_ensemble(hanr_fbiad(), hanr_arima(), hanr_emd())
+model <- har_ensemble(hanr_fbiad(), hanr_histogram(), hanr_fft())
 
 # Fit all ensemble members
 model <- fit(model, dataset$serie)
