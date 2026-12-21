@@ -12,3 +12,4 @@ If the goal is only to use the package, this folder can wait. If the goal is to 
 - [04-change-point-custom_change_point.md](/examples/custom/04-change-point-custom_change_point.md) - build a custom change-point detector with `segmented`.
 - [05-motif-custom_motif.md](/examples/custom/05-motif-custom_motif.md) - create a custom motif detector with DTW subsequence clustering.
 - [06-evaluation-custom_evaluation.md](/examples/custom/06-evaluation-custom_evaluation.md) - define a range-aware evaluator for anomalous intervals.
+- [07-motif-custom_scamp.md](/examples/custom/07-motif-custom_scamp.md) - wrap official SCAMP as an optional custom Matrix Profile detector.
