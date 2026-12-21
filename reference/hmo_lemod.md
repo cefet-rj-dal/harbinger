@@ -3,7 +3,8 @@
 Discovers motifs by encoding normalized sliding windows into a latent
 space and applying the same adaptive symbolic backend used by XSAX.
 LEMOD accepts any DAL-compatible encoder; its default is the
-analytically fitted PCA autoencoder `daltoolboxdp::autoenc_pca_e()`.
+analytically fitted PCA autoencoder
+[`daltoolboxdp::autoenc_pca_e()`](https://rdrr.io/pkg/daltoolboxdp/man/autoenc_pca_e.html).
 
 ## Usage
 
@@ -43,7 +44,8 @@ hmo_lemod(
 - autoencoder:
 
   Optional function. DAL-compatible encoder constructor. When `NULL`
-  (default), uses `daltoolboxdp::autoenc_pca_e`.
+  (default), uses
+  [`daltoolboxdp::autoenc_pca_e`](https://rdrr.io/pkg/daltoolboxdp/man/autoenc_pca_e.html).
 
 - autoencoder_args:
 
