@@ -11,6 +11,34 @@ test_that("adaptive XSAX reports its selected operating point", {
   expect_equal(nrow(detection), length(serie))
 })
 
+test_that("optimized XSAX primitives preserve symbolic semantics", {
+  set.seed(2027)
+  symbols <- matrix(
+    sample(sprintf("%02d", 0:39), 2400L, replace = TRUE),
+    ncol = 12L
+  )
+  reference_words <- apply(symbols, 1L, paste0, collapse = "")
+  reference_entropy <- apply(symbols, 1L, function(row) {
+    probabilities <- table(row) / length(row)
+    -sum(probabilities * log2(probabilities))
+  })
+  expect_identical(.har_xsax_words(symbols), reference_words)
+  expect_equal(.har_xsax_word_entropy(symbols), reference_entropy,
+               tolerance = 1e-12)
+
+  reference <- matrix(rnorm(6000L), ncol = 12L)
+  features <- matrix(rnorm(2400L), ncol = 12L)
+  candidates <- c(40L, 11L, 5L)
+  prepared <- .har_xsax_prepare_breaks(reference, candidates)
+  for (index in seq_along(candidates)) {
+    direct <- .har_xsax_discretize(features, candidates[[index]], reference)
+    cached <- .har_xsax_discretize(
+      features, candidates[[index]], reference, prepared[[index]]
+    )
+    expect_identical(cached, direct)
+  }
+})
+
 test_that("fixed XSAX remains available", {
   serie <- rep(c(0, 1, 0), 30L)
   model <- hmo_xsax(a = 37L, w = 3L, qtd = 3L)

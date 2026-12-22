@@ -173,11 +173,14 @@ detect.hmo_xsax <- function(obj, serie, ...) {
   obj <- obj$har_store_refs(obj, serie)
   normalized <- as.matrix(daltoolbox::transform(obj$normalizer, data.frame(value = obj$serie)))
   trials <- vector("list", length(obj$alphabet_candidates))
+  prepared_breaks <- .har_xsax_prepare_breaks(
+    obj$symbol_reference, obj$alphabet_candidates
+  )
   selected <- NULL
   for (index in seq_along(obj$alphabet_candidates)) {
     alphabet_size <- obj$alphabet_candidates[[index]]
     point_symbols <- .har_xsax_discretize(
-      normalized, alphabet_size, obj$symbol_reference
+      normalized, alphabet_size, obj$symbol_reference, prepared_breaks[[index]]
     )
     symbol_windows <- tspredit::ts_data(point_symbols, obj$w)
     words <- .har_xsax_words(symbol_windows)

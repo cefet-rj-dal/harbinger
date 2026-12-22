@@ -63,6 +63,58 @@ comp_word_entropy <- function(str) {
   return(y)
 }
 
+.har_sax_rank_motifs <- function(words, support, exclusion_radius) {
+  counts <- table(words)
+  eligible <- names(counts)[counts >= support]
+  if (!length(eligible)) {
+    return(data.frame(i = integer(), seq = character(), entropy = numeric(),
+                      stringsAsFactors = FALSE))
+  }
+
+  # Preserve the historical floating-point entropy used for ranking ties, but
+  # compute it once per eligible exact word instead of once per window.
+  entropy <- vapply(eligible, comp_word_entropy, numeric(1L))
+  ranking <- data.frame(
+    seq = eligible,
+    total_count = as.integer(counts[eligible]),
+    entropy = unname(entropy),
+    stringsAsFactors = FALSE
+  )
+  ranking <- ranking[
+    order(-ranking$total_count, -ranking$entropy, method = "radix"),
+    , drop = FALSE
+  ]
+
+  active <- words %in% ranking$seq
+  occurrences <- split(
+    which(active), factor(words[active], levels = ranking$seq), drop = FALSE
+  )
+  motif_parts <- list()
+  for (index in seq_len(nrow(ranking))) {
+    refs <- occurrences[[index]]
+    refs <- refs[active[refs]]
+    if (!length(refs)) next
+    representatives <- refs[c(TRUE, diff(refs) != 1L)]
+    if (length(representatives) >= support) {
+      motif_parts[[length(motif_parts) + 1L]] <- data.frame(
+        i = representatives,
+        seq = words[representatives],
+        entropy = ranking$entropy[[index]],
+        stringsAsFactors = FALSE
+      )
+      for (offset in seq.int(-exclusion_radius, exclusion_radius)) {
+        excluded <- refs + offset
+        excluded <- excluded[excluded >= 1L & excluded <= length(active)]
+        active[excluded] <- FALSE
+      }
+    }
+  }
+  if (length(motif_parts)) do.call(rbind, motif_parts) else {
+    data.frame(i = integer(), seq = character(), entropy = numeric(),
+               stringsAsFactors = FALSE)
+  }
+}
+
 #'@importFrom stats na.omit
 #'@importFrom stringr str_length
 #'@importFrom stringr str_pad
@@ -89,41 +141,15 @@ detect.hmo_sax <- function(obj, serie, ...) {
   tss <- daltoolbox::transform(tsax, obj$serie)
 
   tsw <- tspredit::ts_data(tss, obj$w)
-  seq <- base::apply(tsw, MARGIN = 1, function(x) paste(as.vector(x), collapse=""))
-  entropy <- base::apply(as.matrix(seq), MARGIN = 1, comp_word_entropy)
-
-  data <- data.frame(i = 1:nrow(tsw), seq, entropy)
-
-  result <- data |> dplyr::group_by(seq) |> dplyr::summarise(total_count=dplyr::n(), entropy=mean(entropy))
-  result <- result[result$total_count >= obj$qtd,]
-  result <- result |> dplyr::arrange(dplyr::desc(total_count), dplyr::desc(entropy))
-  data <- data[data$seq %in% result$seq,]
-
-  motifs <- NULL
-  for (j in 1:nrow(result)) {
-    motif <- data[data$seq == result$seq[j],]
-    if (nrow(motif) > 0) {
-      refs <- motif$i
-      svec <- base::split(refs, base::cumsum(c(1, diff(refs) != 1)))
-      vec <- base::sapply(svec, min)
-
-      motif <- motif[(motif$i %in% vec),]
-      if (length(vec) >= obj$qtd) {
-        motifs <- base::rbind(motifs, motif)
-
-        pos <- NULL
-        for (k in (-falsemotifs):falsemotifs) {
-          pos <- c(pos, refs + k)
-        }
-        data <- data[!(data$i %in% pos),]
-      }
-    }
-  }
+  words <- .har_xsax_words(tsw)
+  motifs <- .har_sax_rank_motifs(words, obj$qtd, falsemotifs)
 
   mots <- rep(FALSE, length(obj$serie))
   seqs <- rep(NA, length(obj$serie))
-  mots[motifs$i] <- TRUE
-  seqs[motifs$i] <- motifs$seq
+  if (nrow(motifs)) {
+    mots[motifs$i] <- TRUE
+    seqs[motifs$i] <- motifs$seq
+  }
 
   # Restore detections to original indexing and tag motif info
   detection <- obj$har_restore_refs(obj, anomalies = mots)

@@ -45,13 +45,57 @@
 
 .har_xsax_word_entropy <- function(symbols) {
   symbols <- as.matrix(symbols)
-  apply(symbols, 1L, function(row) {
-    probabilities <- table(row) / length(row)
-    -sum(probabilities * log2(probabilities))
-  })
+  n_rows <- nrow(symbols)
+  width <- ncol(symbols)
+  if (!n_rows) return(numeric())
+  if (width == 1L) return(rep(0, n_rows))
+
+  # If a symbol occurs c times in a row, it contributes c * log2(c) to
+  # sum(log2(count)).  Pairwise column comparisons obtain those counts without
+  # creating one table/factor object per row.
+  counts <- matrix(1L, nrow = n_rows, ncol = width)
+  for (left in seq_len(width - 1L)) {
+    for (right in seq.int(left + 1L, width)) {
+      equal <- symbols[, left] == symbols[, right]
+      counts[, left] <- counts[, left] + equal
+      counts[, right] <- counts[, right] + equal
+    }
+  }
+  log2(width) - rowSums(log2(counts)) / width
 }
 
-.har_xsax_discretize <- function(features, alphabet_size, reference) {
+.har_xsax_prepare_breaks <- function(reference, candidates) {
+  reference <- as.matrix(reference)
+  candidates <- as.integer(candidates)
+  prepared <- lapply(candidates, function(candidate) {
+    vector("list", ncol(reference))
+  })
+  names(prepared) <- as.character(candidates)
+
+  probabilities <- lapply(candidates, function(candidate) {
+    seq(0, 1, length.out = candidate + 1L)[2L:candidate]
+  })
+  lengths <- vapply(probabilities, length, integer(1L))
+  all_probabilities <- unlist(probabilities, use.names = FALSE)
+  for (column in seq_len(ncol(reference))) {
+    all_quantiles <- stats::quantile(
+      reference[, column], probs = all_probabilities,
+      na.rm = TRUE, names = FALSE, type = 8
+    )
+    start <- 1L
+    for (index in seq_along(candidates)) {
+      finish <- start + lengths[[index]] - 1L
+      prepared[[index]][[column]] <- c(
+        -Inf, unique(all_quantiles[start:finish]), Inf
+      )
+      start <- finish + 1L
+    }
+  }
+  prepared
+}
+
+.har_xsax_discretize <- function(features, alphabet_size, reference,
+                                  breaks_by_column = NULL) {
   alphabet_size <- .har_xsax_validate_alphabet(alphabet_size)
   features <- as.matrix(features)
   reference <- as.matrix(reference)
@@ -61,12 +105,16 @@
   }
   bins <- matrix(NA_integer_, nrow(features), ncol(features))
   for (column in seq_len(ncol(features))) {
-    internal <- stats::quantile(
-      reference[, column],
-      probs = seq(0, 1, length.out = alphabet_size + 1L)[2L:alphabet_size],
-      na.rm = TRUE, names = FALSE, type = 8
-    )
-    breaks <- c(-Inf, unique(internal), Inf)
+    breaks <- if (is.null(breaks_by_column)) {
+      internal <- stats::quantile(
+        reference[, column],
+        probs = seq(0, 1, length.out = alphabet_size + 1L)[2L:alphabet_size],
+        na.rm = TRUE, names = FALSE, type = 8
+      )
+      c(-Inf, unique(internal), Inf)
+    } else {
+      breaks_by_column[[column]]
+    }
     bins[, column] <- cut(features[, column], breaks = breaks, labels = FALSE,
                           include.lowest = TRUE, right = FALSE)
   }
@@ -81,7 +129,9 @@
 }
 
 .har_xsax_words <- function(symbols) {
-  apply(as.matrix(symbols), 1L, paste0, collapse = "")
+  symbols <- as.matrix(symbols)
+  if (!nrow(symbols)) return(character())
+  do.call(paste0, unname(as.data.frame(symbols, stringsAsFactors = FALSE)))
 }
 
 .har_xsax_select_alphabet <- function(features, reference, candidates,
@@ -94,10 +144,13 @@
     stop("collision_floor must be in [0, 1)", call. = FALSE)
   }
   trials <- vector("list", length(candidates))
+  prepared_breaks <- .har_xsax_prepare_breaks(reference, candidates)
   selected <- NULL
   for (index in seq_along(candidates)) {
     alphabet_size <- candidates[[index]]
-    symbols <- .har_xsax_discretize(features, alphabet_size, reference)
+    symbols <- .har_xsax_discretize(
+      features, alphabet_size, reference, prepared_breaks[[index]]
+    )
     words <- .har_xsax_words(symbols)
     unique_words <- length(unique(words))
     selected <- list(
@@ -176,45 +229,67 @@
 .har_xsax_rank_motifs <- function(words, symbols, support,
                                    exclusion_radius, nms_radius) {
   entropy <- .har_xsax_word_entropy(symbols)
-  candidates <- data.frame(
-    i = seq_along(words), seq = words, entropy = entropy,
-    stringsAsFactors = FALSE
+  counts <- table(words)
+  eligible <- names(counts)[counts >= support]
+  if (length(eligible)) {
+    ranking <- data.frame(
+      seq = eligible,
+      total_count = as.integer(counts[eligible]),
+      # Equal words have equal symbol rows and therefore equal entropy.
+      entropy = entropy[match(eligible, words)],
+      stringsAsFactors = FALSE
+    )
+    ranking <- ranking[
+      order(-ranking$total_count, -ranking$entropy, method = "radix"),
+      , drop = FALSE
+    ]
+  } else {
+    ranking <- data.frame(
+      seq = character(), total_count = integer(), entropy = numeric(),
+      stringsAsFactors = FALSE
+    )
+  }
+
+  active <- words %in% ranking$seq
+  occurrences <- split(
+    which(active),
+    factor(words[active], levels = ranking$seq),
+    drop = FALSE
   )
-  total_count <- NULL
-  ranking <- candidates |>
-    dplyr::group_by(seq) |>
-    dplyr::summarise(total_count = dplyr::n(), entropy = mean(entropy),
-                     .groups = "drop") |>
-    dplyr::filter(total_count >= support) |>
-    dplyr::arrange(dplyr::desc(total_count), dplyr::desc(entropy))
-  candidates <- candidates[candidates$seq %in% ranking$seq, , drop = FALSE]
-  motifs <- NULL
+  motif_parts <- list()
   accepted_words <- 0L
   if (nrow(ranking)) for (index in seq_len(nrow(ranking))) {
-    motif <- candidates[candidates$seq == ranking$seq[[index]], , drop = FALSE]
-    refs <- motif$i
+    refs <- occurrences[[index]]
+    refs <- refs[active[refs]]
     if (!length(refs)) next
-    groups <- split(refs, cumsum(c(1L, diff(refs) != 1L)))
-    representatives <- vapply(groups, min, numeric(1L))
-    motif <- motif[motif$i %in% representatives, , drop = FALSE]
+    representatives <- refs[c(TRUE, diff(refs) != 1L)]
     if (length(representatives) >= support) {
       accepted_words <- accepted_words + 1L
-      motifs <- rbind(motifs, motif)
-      excluded <- unlist(lapply(
-        -exclusion_radius:exclusion_radius, function(offset) refs + offset
-      ), use.names = FALSE)
-      candidates <- candidates[!candidates$i %in% excluded, , drop = FALSE]
+      motif_parts[[length(motif_parts) + 1L]] <- data.frame(
+        i = representatives,
+        seq = words[representatives],
+        entropy = entropy[representatives],
+        stringsAsFactors = FALSE
+      )
+      for (offset in seq.int(-exclusion_radius, exclusion_radius)) {
+        excluded <- refs + offset
+        excluded <- excluded[excluded >= 1L & excluded <= length(active)]
+        active[excluded] <- FALSE
+      }
     }
   }
+  motifs <- if (length(motif_parts)) do.call(rbind, motif_parts) else NULL
   occurrences_before_nms <- if (is.null(motifs)) 0L else nrow(motifs)
   if (!is.null(motifs) && nrow(motifs) && nms_radius > 0L) {
     keep <- logical(nrow(motifs))
-    retained <- integer()
+    blocked <- logical(length(words))
     for (index in seq_len(nrow(motifs))) {
       position <- motifs$i[[index]]
-      if (!length(retained) || all(abs(position - retained) > nms_radius)) {
+      if (!blocked[[position]]) {
         keep[[index]] <- TRUE
-        retained <- c(retained, position)
+        lower <- max(1L, position - nms_radius)
+        upper <- min(length(blocked), position + nms_radius)
+        blocked[lower:upper] <- TRUE
       }
     }
     motifs <- motifs[keep, , drop = FALSE]
