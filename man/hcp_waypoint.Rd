@@ -16,6 +16,9 @@ hcp_waypoint(
   prob_tau = 0.997,
   epochs_init = 40,
   epochs_retrain = 20,
+  retrain = TRUE,
+  isolate_buffer = FALSE,
+  cooldown = 50,
   encoderclass = autoenc_base_ed,
   ...
 )
@@ -27,7 +30,7 @@ hcp_waypoint(
 
 \item{warmup}{Integer. Number of leading observations used to initialize the model.}
 
-\item{retrain_size}{Integer. Number of recent observations used when retraining after a confirmed change.}
+\item{retrain_size}{Integer. Number of recent observations used when retraining after a confirmed change (also governs minimum spacing between confirmations).}
 
 \item{buffer_size}{Integer. Number of previous residuals used to standardize the current reconstruction error.}
 
@@ -43,20 +46,28 @@ hcp_waypoint(
 
 \item{epochs_retrain}{Integer. Epochs for retraining after a confirmed change.}
 
+\item{retrain}{Logical. If \code{TRUE} (default), refits the preprocessor and autoencoder on the latest \code{retrain_size} observations after a confirmed change. If \code{FALSE}, keeps weights fixed while preserving identical causal windows, thresholds, cooldown, and supervisor reset.}
+
+\item{isolate_buffer}{Logical. If \code{TRUE}, discards pre-switch residuals from the rolling standardization buffer after a confirmed change so stale-model residuals do not contaminate post-switch z-scores. Defaults to \code{FALSE} for backwards compatibility.}
+
+\item{cooldown}{Integer. Number of observations suspended from CUSUM updates immediately after initialization or a confirmed change. Defaults to \code{50}.}
+
 \item{encoderclass}{DALToolbox autoencoder constructor. Defaults to \code{autoenc_base_ed}.}
 
 \item{...}{Additional arguments forwarded to \code{encoderclass}; these are
 the autoencoder-specific parameters, not \code{hcp_waypoint} parameters.}
 }
 \value{
-\code{hcp_waypoint} object.
+\code{hcp_waypoint} object. After \code{detect()}, the returned data frame carries
+attributes \code{tau}, \code{drift_indices}, \code{n_retrains}, \code{retrain_time_sec},
+\code{blind_obs}, \code{retrain}, and \code{isolate_buffer}.
 }
 \description{
 Implements the adaptive change-point detector described in the associated
-SBBD article: a non-supervised autoencoder learns a reference regime from
+SBBD/JIDM articles: a non-supervised autoencoder learns a reference regime from
 temporal windows, the reconstruction error is standardized on a recent
 buffer, and a bilateral CUSUM supervisor validates persistent deviations.
-When a change is confirmed, the model is retrained on recent data and the
+When a change is confirmed, the model can be retrained on recent data and the
 supervisor is reset.
 }
 \details{
@@ -66,7 +77,10 @@ The method separates representation and decision:
 \item the error is standardized with a rolling buffer;
 \item a bilateral CUSUM with lower and upper thresholds (\code{h_low}, \code{h_high}) acts
 as the statistical supervisor;
-\item after confirmation, the autoencoder is retrained on the most recent regime.
+\item after confirmation, when \code{retrain = TRUE}, the autoencoder and preprocessor
+are refitted on the most recent regime; when \code{retrain = FALSE}, weights stay
+fixed under identical supervision (enabling controlled fixed-vs-adaptive
+ablations with identical first detections).
 }
 
 This detector is intended for regime-change monitoring rather than isolated
