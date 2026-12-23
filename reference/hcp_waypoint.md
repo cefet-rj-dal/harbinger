@@ -1,11 +1,11 @@
 # Waypoint: adaptive change-point detection with autoencoder and CUSUM
 
 Implements the adaptive change-point detector described in the
-associated SBBD article: a non-supervised autoencoder learns a reference
-regime from temporal windows, the reconstruction error is standardized
-on a recent buffer, and a bilateral CUSUM supervisor validates
-persistent deviations. When a change is confirmed, the model is
-retrained on recent data and the supervisor is reset.
+associated SBBD/JIDM articles: a non-supervised autoencoder learns a
+reference regime from temporal windows, the reconstruction error is
+standardized on a recent buffer, and a bilateral CUSUM supervisor
+validates persistent deviations. When a change is confirmed, the model
+can be retrained on recent data and the supervisor is reset.
 
 ## Usage
 
@@ -22,6 +22,9 @@ hcp_waypoint(
   prob_tau = 0.997,
   epochs_init = 40,
   epochs_retrain = 20,
+  retrain = TRUE,
+  isolate_buffer = FALSE,
+  cooldown = 50,
   encoderclass = autoenc_base_ed,
   ...
 )
@@ -44,7 +47,7 @@ hcp_waypoint(
 - retrain_size:
 
   Integer. Number of recent observations used when retraining after a
-  confirmed change.
+  confirmed change (also governs minimum spacing between confirmations).
 
 - buffer_size:
 
@@ -76,6 +79,26 @@ hcp_waypoint(
 
   Integer. Epochs for retraining after a confirmed change.
 
+- retrain:
+
+  Logical. If `TRUE` (default), refits the preprocessor and autoencoder
+  on the latest `retrain_size` observations after a confirmed change. If
+  `FALSE`, keeps weights fixed while preserving identical causal
+  windows, thresholds, cooldown, and supervisor reset.
+
+- isolate_buffer:
+
+  Logical. If `TRUE`, discards pre-switch residuals from the rolling
+  standardization buffer after a confirmed change so stale-model
+  residuals do not contaminate post-switch z-scores. Defaults to `FALSE`
+  for backwards compatibility.
+
+- cooldown:
+
+  Integer. Number of observations suspended from CUSUM updates
+  immediately after initialization or a confirmed change. Defaults to
+  `50`.
+
 - encoderclass:
 
   DALToolbox autoencoder constructor. Defaults to `autoenc_base_ed`.
@@ -87,7 +110,11 @@ hcp_waypoint(
 
 ## Value
 
-`hcp_waypoint` object.
+`hcp_waypoint` object. After
+[`detect()`](https://cefet-rj-dal.github.io/harbinger/reference/detect.md),
+the returned data frame carries attributes `tau`, `drift_indices`,
+`n_retrains`, `retrain_time_sec`, `blind_obs`, `retrain`, and
+`isolate_buffer`.
 
 ## Details
 
@@ -101,8 +128,11 @@ The method separates representation and decision:
 - a bilateral CUSUM with lower and upper thresholds (`h_low`, `h_high`)
   acts as the statistical supervisor;
 
-- after confirmation, the autoencoder is retrained on the most recent
-  regime.
+- after confirmation, when `retrain = TRUE`, the autoencoder and
+  preprocessor are refitted on the most recent regime; when
+  `retrain = FALSE`, weights stay fixed under identical supervision
+  (enabling controlled fixed-vs-adaptive ablations with identical first
+  detections).
 
 This detector is intended for regime-change monitoring rather than
 isolated anomaly marking.
