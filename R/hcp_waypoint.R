@@ -190,6 +190,8 @@ detect.hcp_waypoint <- function(obj, serie, ...) {
     results_mse[t] <- mse_t
     results_tau[t] <- tau
 
+    if (!is.finite(mse_t)) next
+
     if (t <= last_retrain + cooldown_len) {
       blind_obs <- blind_obs + 1L
       next
