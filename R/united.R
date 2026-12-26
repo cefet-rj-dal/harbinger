@@ -590,4 +590,48 @@
 #' summary(mit_bih_650k[[1]]$value)
 "mit_bih_650k"
 
+#' @name tcpd
+#' @title Turing Change Point Dataset (TCPD)
+#' @description Real-world change-point detection benchmark from the Alan Turing
+#'     Institute containing 32 publicly redistributed time series across
+#'     economics, finance, climate, web, and sensor domains with consensus human
+#'     expert annotations (>= 2 annotators).
+#' @docType data
+#' @details This package ships a 30-row miniature. Use `loadfulldata()` to
+#'     download the complete collection from
+#'     \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}.
+#' @usage data(tcpd)
+#' @format A named list of 32 data frames with columns `idx`, `value`, `event`,
+#'     and `type`.
+#' @keywords datasets
+#' @references van den Burg, G. J. J., & Williams, C. K. I. (2020). An
+#'     Evaluation of Change Point Detection Algorithms. arXiv:2003.06222.
+#' @source \href{https://github.com/alan-turing-institute/TCPD}{TCPD Repository}
+#' @examples
+#' data(tcpd)
+#' summary(tcpd[[1]]$value)
+"tcpd"
+
+#' @name tssb
+#' @title Time Series Segmentation Benchmark (TSSB)
+#' @description Real-world time series segmentation benchmark containing 75
+#'     labeled time series with regime change points across sensor, biomedical,
+#'     and human activity domains.
+#' @docType data
+#' @details This package ships a 30-row miniature. Use `loadfulldata()` to
+#'     download the complete collection from
+#'     \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}.
+#' @usage data(tssb)
+#' @format A named list of 75 data frames with columns `idx`, `value`, `event`,
+#'     and `type`.
+#' @keywords datasets
+#' @references Ermshaus, A., Schäfer, P., & Leser, U. (2023). ClaSP:
+#'     parameter-free time series segmentation. Data Mining and Knowledge
+#'     Discovery, 37, 1262–1300.
+#' @source \doi{10.1007/s10618-023-00923-x}
+#' @examples
+#' data(tssb)
+#' summary(tssb[[1]]$value)
+"tssb"
+
 
