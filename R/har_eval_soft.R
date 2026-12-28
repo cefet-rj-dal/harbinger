@@ -14,7 +14,7 @@
 #' data(examples_anomalies)
 #'
 #' # Use the simple series
-#' dataset <- examples_anomalies$simple
+#' dataset <- examples_anomalies$point_anomaly
 #' head(dataset)
 #'
 #' # Configure a change-point detector (GARCH)

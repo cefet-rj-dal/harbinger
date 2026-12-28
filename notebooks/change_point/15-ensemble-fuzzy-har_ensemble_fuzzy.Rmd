@@ -17,7 +17,7 @@ to keep the most representative event in a local neighborhood.
 ## Experimental choice
 
 For this example, the ensemble members are chosen to provide complementary
-signals on `examples_changepoints$complex`:
+signals on `examples_changepoints$multiregime`:
 
 - `hcp_scp(sw = 30)`: exact hit on the labeled changepoint in this dataset
 - `hcp_chow()`: exact hit on the labeled changepoint in this dataset
@@ -49,7 +49,7 @@ data(examples_changepoints)
 
 ```{r}
 # Select the same dataset used in the AMOC example
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 head(dataset)
 ```
 

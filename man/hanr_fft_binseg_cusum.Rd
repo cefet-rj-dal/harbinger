@@ -24,7 +24,7 @@ library(daltoolbox)
 data(examples_anomalies)
 
 #Using simple example
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 
 # setting up time series fft detector

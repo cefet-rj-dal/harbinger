@@ -50,7 +50,7 @@ motifs_seqs <- function(detection) {
 #' data(examples_anomalies)
 #'
 #' # Use the simple time series
-#' dataset <- examples_anomalies$simple
+#' dataset <- examples_anomalies$point_anomaly
 #' head(dataset)
 #'
 #' # Set up an ARIMA-based anomaly detector

@@ -14,7 +14,7 @@ library(harbinger)
 Start with a univariate anomaly series.
 ```{r}
 data(examples_anomalies)
-uni <- examples_anomalies$simple
+uni <- examples_anomalies$point_anomaly
 har_plot(harbinger(), uni$serie, event = uni$event)
 ```
 

@@ -32,7 +32,7 @@ library(daltoolbox)
 data(examples_anomalies)
 
 # Use a simple example
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 
 # Configure DTW-based detector

@@ -19,7 +19,7 @@ Load the package and a small labeled anomaly series.
 library(harbinger)
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 ```
 

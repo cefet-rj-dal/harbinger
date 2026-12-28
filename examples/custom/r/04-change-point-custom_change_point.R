@@ -35,7 +35,7 @@ detect.hcp_joinpoint_custom <- function(obj, serie, ...) {
 }
 
 data(examples_changepoints)
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 
 model <- hcp_joinpoint_custom(npsi = 1)
 set_example_seed()

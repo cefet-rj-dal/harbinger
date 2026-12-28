@@ -2,7 +2,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/exam
 library(harbinger)
 
 data(examples_anomalies)
-uni <- examples_anomalies$simple
+uni <- examples_anomalies$point_anomaly
 har_plot(harbinger(), uni$serie, event = uni$event)
 
 data(oil_3w_Type_1)

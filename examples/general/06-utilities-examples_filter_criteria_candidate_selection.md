@@ -73,7 +73,7 @@ This first visual pass establishes what the detector should react to in the raw 
 ``` r
 # Load a simple anomaly dataset and plot it
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 har_plot(harbinger(), dataset$serie)
 ```
 

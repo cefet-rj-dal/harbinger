@@ -10,7 +10,7 @@ library(harbinger)
 data(examples_motifs)
 
 # Select a simple example time series
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 head(dataset)
 
 # Plot the time series

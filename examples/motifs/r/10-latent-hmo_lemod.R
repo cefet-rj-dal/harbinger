@@ -2,7 +2,7 @@ library(daltoolbox)
 library(daltoolboxdp)
 library(harbinger)
 data(examples_motifs)
-serie <- examples_motifs$simple$serie
+serie <- examples_motifs$synthetic_motif$serie
 
 model <- hmo_lemod(sw = 30, r = 0.6)
 model <- fit(model, serie)

@@ -56,7 +56,7 @@ data(examples_anomalies)
 
 ``` r
 # Use the "tt" time series (labeled)
-dataset <- examples_anomalies$tt
+dataset <- examples_anomalies$train_test
 
 head(dataset)
 ```

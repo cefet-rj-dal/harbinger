@@ -11,7 +11,7 @@ data(examples_motifs)
 model <- harbinger()
 
 # Simple synthetic motif dataset
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)

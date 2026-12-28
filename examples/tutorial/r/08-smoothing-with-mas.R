@@ -2,7 +2,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/exam
 library(harbinger)
 
 data(examples_changepoints)
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 
 har_plot(harbinger(), dataset$serie, event = dataset$event)
 

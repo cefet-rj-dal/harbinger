@@ -9,7 +9,7 @@ library(harbinger)
 data(examples_changepoints)
 
 # Select a simple change-point dataset
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 head(dataset)
 
 # Plot the original time series

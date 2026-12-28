@@ -3,7 +3,7 @@ library(harbinger)
 
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/examples/seed.R"))
 data(examples_changepoints)
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 
 har_plot(harbinger(), dataset$serie)
 

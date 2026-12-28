@@ -10,7 +10,7 @@ library(harbinger)
 data(examples_changepoints)
 
 # Select a dataset ("complex" contains multiple regimes)
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 head(dataset)
 
 # Plot the time series to visualize regime changes

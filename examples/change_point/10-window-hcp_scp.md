@@ -60,7 +60,7 @@ data(examples_changepoints)
 
 ``` r
 # Select the same dataset used in the AMOC example
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 head(dataset)
 ```
 

@@ -10,7 +10,7 @@ library(harbinger)
 data(examples_anomalies)
 
 # Use the "tt" time series (labeled)
-dataset <- examples_anomalies$tt
+dataset <- examples_anomalies$train_test
 
 head(dataset)
 

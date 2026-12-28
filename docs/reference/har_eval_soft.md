@@ -38,7 +38,7 @@ library(daltoolbox)
 data(examples_anomalies)
 
 # Use the simple series
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 #>       serie event
 #> 1 1.0000000 FALSE

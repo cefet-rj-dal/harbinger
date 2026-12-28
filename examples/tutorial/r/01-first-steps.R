@@ -5,7 +5,7 @@ source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/exam
 library(harbinger)
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 head(dataset)
 
 har_plot(harbinger(), dataset$serie, event = dataset$event)

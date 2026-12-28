@@ -29,7 +29,7 @@ library(daltoolbox)
 data(examples_anomalies)
 
 # Use train-test example
-dataset <- examples_anomalies$tt
+dataset <- examples_anomalies$train_test
 dataset$event <- factor(dataset$event, labels=c("FALSE", "TRUE"))
 slevels <- levels(dataset$event)
 

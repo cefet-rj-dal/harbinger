@@ -36,7 +36,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_motifs)
 # Select a simple motif series
-serie <- examples_motifs$simple
+serie <- examples_motifs$synthetic_motif
 head(serie)
 #>       serie event
 #> 1 1.0000000 FALSE

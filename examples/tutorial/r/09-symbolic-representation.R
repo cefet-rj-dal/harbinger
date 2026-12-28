@@ -3,7 +3,7 @@ library(daltoolbox)
 library(harbinger)
 
 data(examples_motifs)
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 
 har_plot(harbinger(), dataset$serie, event = dataset$event)
 

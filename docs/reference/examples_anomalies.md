@@ -43,7 +43,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_anomalies)
 # Select a simple anomaly series
-serie <- examples_anomalies$simple
+serie <- examples_anomalies$point_anomaly
 head(serie)
 #>       serie event
 #> 1 1.0000000 FALSE

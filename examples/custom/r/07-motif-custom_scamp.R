@@ -86,7 +86,7 @@ detect.hmo_scamp_custom <- function(obj, serie, ...) {
 }
 
 data(examples_motifs)
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 
 model <- hmo_scamp_custom(w = 15, use_gpu = FALSE, threads = 2L)
 detection <- detect(model, dataset$serie)

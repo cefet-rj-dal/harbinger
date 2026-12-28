@@ -10,7 +10,7 @@ library(harbinger)
 data(examples_changepoints)
 
 # Select the same dataset used in the AMOC example
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 
 # Configure the same ensemble used in the previous notebook
 model <- har_ensemble_fuzzy(

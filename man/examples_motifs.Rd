@@ -16,7 +16,7 @@ data(examples_motifs)
 \description{
 A list of time series for motif (repeated patterns) and discord (rare patterns) discovery.
 \itemize{
-\item simple: simple synthetic series with motifs.
+\item synthetic_motif: synthetic periodic series with recurring motifs.
 \item mitdb100: sample from MIT-BIH arrhythmia database (record 100).
 \item mitdb102: sample from MIT-BIH arrhythmia database (record 102).
 }
@@ -24,7 +24,7 @@ A list of time series for motif (repeated patterns) and discord (rare patterns) 
 \examples{
 data(examples_motifs)
 # Select a simple motif series
-serie <- examples_motifs$simple
+serie <- examples_motifs$synthetic_motif
 head(serie)
 }
 \references{

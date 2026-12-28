@@ -16,17 +16,19 @@ data(examples_changepoints)
 \description{
 A list of time series for change point experiments.
 \itemize{
-\item simple: simple synthetic series with one change point.
+\item mean_shift: synthetic series with one level/mean shift change point.
 \item sinusoidal: sinusoidal pattern with a regime change.
 \item incremental: gradual change in mean/variance.
 \item abrupt: abrupt level shift.
 \item volatility: variance change.
+\item increasing_amplitude: series with increasing amplitude change points.
+\item multiregime: multi-regime synthetic series with multiple change points.
 }
 }
 \examples{
 data(examples_changepoints)
 # Select a simple change point series
-serie <- examples_changepoints$simple
+serie <- examples_changepoints$mean_shift
 head(serie)
 }
 \references{

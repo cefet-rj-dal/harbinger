@@ -78,7 +78,7 @@ detect.hmo_dtw_cluster_custom <- function(obj, serie, ...) {
 }
 
 data(examples_motifs)
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 
 model <- hmo_dtw_cluster_custom(w = 15, centers = 3, min_cluster_size = 3)
 set_example_seed()

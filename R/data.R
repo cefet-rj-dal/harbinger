@@ -32,13 +32,13 @@
 #' Time series for anomaly detection
 #' @description A list of time series designed for anomaly detection tasks.
 #' \itemize{
-#' \item simple: simple synthetic series with isolated anomalies.
+#' \item point_anomaly: synthetic series with an isolated point anomaly.
 #' \item contextual: contextual anomalies relative to local behavior.
 #' \item trend: synthetic series with trend and anomalies.
 #' \item multiple: multiple anomalies.
 #' \item sequence: repeated anomalous sequences.
-#' \item tt: train-test split synthetic series.
-#' \item tt_warped: warped train-test synthetic series.
+#' \item train_test: train-test split synthetic series.
+#' \item train_test_warped: warped train-test synthetic series.
 #' }
 #'
 #' @docType data
@@ -52,18 +52,20 @@
 #' @examples
 #' data(examples_anomalies)
 #' # Select a simple anomaly series
-#' serie <- examples_anomalies$simple
+#' serie <- examples_anomalies$point_anomaly
 #' head(serie)
 "examples_anomalies"
 
 #' Time series for change point detection
 #' @description A list of time series for change point experiments.
 #' \itemize{
-#' \item simple: simple synthetic series with one change point.
+#' \item mean_shift: synthetic series with one level/mean shift change point.
 #' \item sinusoidal: sinusoidal pattern with a regime change.
 #' \item incremental: gradual change in mean/variance.
 #' \item abrupt: abrupt level shift.
 #' \item volatility: variance change.
+#' \item increasing_amplitude: series with increasing amplitude change points.
+#' \item multiregime: multi-regime synthetic series with multiple change points.
 #' }
 #'
 #' @docType data
@@ -77,14 +79,14 @@
 #' @examples
 #' data(examples_changepoints)
 #' # Select a simple change point series
-#' serie <- examples_changepoints$simple
+#' serie <- examples_changepoints$mean_shift
 #' head(serie)
 "examples_changepoints"
 
 #' Time series for motif/discord discovery
 #' @description A list of time series for motif (repeated patterns) and discord (rare patterns) discovery.
 #' \itemize{
-#' \item simple: simple synthetic series with motifs.
+#' \item synthetic_motif: synthetic periodic series with recurring motifs.
 #' \item mitdb100: sample from MIT-BIH arrhythmia database (record 100).
 #' \item mitdb102: sample from MIT-BIH arrhythmia database (record 102).
 #' }
@@ -100,6 +102,6 @@
 #' @examples
 #' data(examples_motifs)
 #' # Select a simple motif series
-#' serie <- examples_motifs$simple
+#' serie <- examples_motifs$synthetic_motif
 #' head(serie)
 "examples_motifs"

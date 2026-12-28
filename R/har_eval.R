@@ -10,7 +10,7 @@
 #' # Load anomaly example data
 #' data(examples_anomalies)
 #'
-#' dataset <- examples_anomalies$simple
+#' dataset <- examples_anomalies$point_anomaly
 #' head(dataset)
 #'
 #' # Configure a change-point detector (GARCH)

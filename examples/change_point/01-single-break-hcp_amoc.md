@@ -62,7 +62,7 @@ data(examples_changepoints)
 
 ``` r
 # Select a dataset ("complex" contains multiple regimes)
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 head(dataset)
 ```
 

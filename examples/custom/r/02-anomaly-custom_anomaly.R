@@ -27,7 +27,7 @@ detect.hanr_tsoutliers_custom <- function(obj, serie, ...) {
 }
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 
 model <- hanr_tsoutliers_custom()
 detection <- detect(model, dataset$serie)

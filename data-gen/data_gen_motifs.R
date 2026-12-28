@@ -32,7 +32,7 @@ gen_data <- function() {
     x[77] <- x[27]
     x[78] <- x[28]
 
-    examples_motifs$simple <- data.frame(serie = x, event = event)
+    examples_motifs$synthetic_motif <- data.frame(serie = x, event = event)
   }
 
 

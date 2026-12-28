@@ -41,7 +41,7 @@ library(daltoolbox)
 data(examples_motifs)
 
 # Use a simple sequence example
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 head(dataset)
 
 # Configure motif discovery via Matrix Profile

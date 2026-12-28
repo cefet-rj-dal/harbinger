@@ -77,7 +77,7 @@ is at most \code{false_motif_budget}.
 \examples{
 \dontrun{
 data(examples_motifs)
-serie <- examples_motifs$simple$serie
+serie <- examples_motifs$synthetic_motif$serie
 
 # Recommended configuration: PCA-initialized frozen linear autoencoder
 model <- fit(hmo_lemod(sw = 30, r = 0.6), serie)

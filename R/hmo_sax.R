@@ -16,7 +16,7 @@
 #' data(examples_motifs)
 #'
 #' # Use a simple sequence example
-#' dataset <- examples_motifs$simple
+#' dataset <- examples_motifs$synthetic_motif
 #' head(dataset)
 #'
 #' # Configure SAX-based motif discovery

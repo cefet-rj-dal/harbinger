@@ -23,7 +23,7 @@ transform.har_fil_median_custom <- function(obj, data, ...) {
 }
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 
 har_plot(harbinger(), dataset$serie, event = dataset$event)
 

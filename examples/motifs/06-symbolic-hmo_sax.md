@@ -60,7 +60,7 @@ data(examples_motifs)
 
 ``` r
 # Select the simple motif dataset
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 head(dataset)
 ```
 

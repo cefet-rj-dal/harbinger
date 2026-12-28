@@ -10,7 +10,7 @@ library(harbinger)
 data(examples_changepoints)
 
 # Select the same labeled series used in the AMOC example
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 head(dataset)
 
 # Plot the time series

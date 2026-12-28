@@ -61,7 +61,7 @@ model <- harbinger()
 
 ``` r
 # Simple change point
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)
@@ -153,7 +153,7 @@ har_plot(model, dataset$serie, detection, dataset$event)
 
 ``` r
 # Complex multi-regime series
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)

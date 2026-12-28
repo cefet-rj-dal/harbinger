@@ -16,19 +16,19 @@ data(examples_anomalies)
 \description{
 A list of time series designed for anomaly detection tasks.
 \itemize{
-\item simple: simple synthetic series with isolated anomalies.
+\item point_anomaly: synthetic series with an isolated point anomaly.
 \item contextual: contextual anomalies relative to local behavior.
 \item trend: synthetic series with trend and anomalies.
 \item multiple: multiple anomalies.
 \item sequence: repeated anomalous sequences.
-\item tt: train-test split synthetic series.
-\item tt_warped: warped train-test synthetic series.
+\item train_test: train-test split synthetic series.
+\item train_test_warped: warped train-test synthetic series.
 }
 }
 \examples{
 data(examples_anomalies)
 # Select a simple anomaly series
-serie <- examples_anomalies$simple
+serie <- examples_anomalies$point_anomaly
 head(serie)
 }
 \references{

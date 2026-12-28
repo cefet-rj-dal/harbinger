@@ -12,7 +12,7 @@ gen_data <- function() {
     x[51:101] <- max(x[51:99]) - x[51:101]
     event[50] <- TRUE
 
-    examples_changepoints$simple <- data.frame(serie = x, event = event)
+    examples_changepoints$mean_shift <- data.frame(serie = x, event = event)
   }
 
   { # senoid
@@ -140,7 +140,7 @@ gen_data <- function() {
     x <- c(sin((1:n)/pi), 2*sin((1:n)/pi), 10 + sin((1:n)/pi), 10-10/n*(1:n)+sin((1:n)/pi)/2, sin((1:n)/pi)/2)
     event <- rep(FALSE, length(x))
     event[c(100,200,300,400)] <- TRUE
-    examples_changepoints$complex <- data.frame(serie = x, event = event)
+    examples_changepoints$multiregime <- data.frame(serie = x, event = event)
   }
 
   return(examples_changepoints)

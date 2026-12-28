@@ -39,7 +39,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_changepoints)
 # Select a simple change point series
-serie <- examples_changepoints$simple
+serie <- examples_changepoints$mean_shift
 head(serie)
 #>   serie event
 #> 1  0.00 FALSE

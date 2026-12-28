@@ -11,7 +11,7 @@ hutils <- harutils()
 
 # Load a simple anomaly dataset and plot it
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 har_plot(harbinger(), dataset$serie)
 
 # Baseline configuration.

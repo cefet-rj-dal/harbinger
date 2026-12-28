@@ -56,7 +56,7 @@ data(examples_motifs)
 
 ``` r
 # Select a simple example time series
-dataset <- examples_motifs$simple
+dataset <- examples_motifs$synthetic_motif
 head(dataset)
 ```
 

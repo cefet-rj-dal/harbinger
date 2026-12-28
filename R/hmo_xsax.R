@@ -36,7 +36,7 @@
 #' @examples
 #' library(daltoolbox)
 #' data(examples_motifs)
-#' serie <- examples_motifs$simple$serie
+#' serie <- examples_motifs$synthetic_motif$serie
 #'
 #' # Canonical adaptive XSAX
 #' model <- fit(hmo_xsax(w = 3), serie)

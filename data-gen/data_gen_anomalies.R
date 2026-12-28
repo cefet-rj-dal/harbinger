@@ -14,7 +14,7 @@ gen_data <- function() {
     event[50] <- TRUE
     x[50] <- x[50] + 3*sd(x[1:(length(x)-1)]-x[2:length(x)])
 
-    examples_anomalies$simple <- data.frame(serie = x, event = event)
+    examples_anomalies$point_anomaly <- data.frame(serie = x, event = event)
   }
 
   {
@@ -82,7 +82,7 @@ gen_data <- function() {
     x[101] <- x[101] + desv
     event[c(12,24,38,50,90,101)] <- TRUE
 
-    examples_anomalies$tt <- data.frame(serie = x, event = event)
+    examples_anomalies$train_test <- data.frame(serie = x, event = event)
   }
 
   { # tt_warped
@@ -99,7 +99,7 @@ gen_data <- function() {
     x[97] <- x[97] + desv
     event[c(12,24,38,50,85,97)] <- TRUE
 
-    examples_anomalies$tt_warped <- data.frame(serie = x, event = event)
+    examples_anomalies$train_test_warped <- data.frame(serie = x, event = event)
   }
 
   {#Série 1: amplitude crescente e anomalias proporcionais (dentro) -- AN}

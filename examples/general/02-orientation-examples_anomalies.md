@@ -61,7 +61,7 @@ model <- harbinger()
 
 ``` r
 # Simple anomalies: isolated spikes
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)
@@ -131,7 +131,7 @@ har_plot(model, dataset$serie, detection, dataset$event)
 
 ``` r
 # Train/Test split
-dataset <- examples_anomalies$tt
+dataset <- examples_anomalies$train_test
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)
@@ -145,7 +145,7 @@ har_plot(model, dataset$serie, detection, dataset$event)
 
 ``` r
 # Train/Test warped
-dataset <- examples_anomalies$tt_warped
+dataset <- examples_anomalies$train_test_warped
 set_example_seed()
 model <- fit(model, dataset$serie)
 detection <- detect(model, dataset$serie)

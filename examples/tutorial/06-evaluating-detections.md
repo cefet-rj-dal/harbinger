@@ -14,7 +14,7 @@ library(daltoolbox)
 library(harbinger)
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 model <- hanr_arima()
 set_example_seed()
 model <- fit(model, dataset$serie)

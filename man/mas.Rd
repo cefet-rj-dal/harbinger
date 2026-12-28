@@ -30,7 +30,7 @@ values in the range \code{1:(n-k+1)}, and \code{n=length(x)}. See also the
 data(examples_changepoints)
 
 # Use a simple example
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 head(dataset)
 
 # Compute a 5-point moving average

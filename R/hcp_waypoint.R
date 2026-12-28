@@ -56,7 +56,7 @@
 #' library(daltoolbox)
 #'
 #' data(examples_changepoints)
-#' dataset <- examples_changepoints$simple
+#' dataset <- examples_changepoints$mean_shift
 #'
 #' model <- hcp_waypoint(input_size = 12, encode_size = 4)
 #' model <- fit(model, dataset$serie)

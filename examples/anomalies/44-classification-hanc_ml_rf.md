@@ -61,7 +61,7 @@ data(examples_anomalies)
 
 ``` r
 # Select the train/test dataset
-dataset <- examples_anomalies$tt
+dataset <- examples_anomalies$train_test
 
 head(dataset)
 ```

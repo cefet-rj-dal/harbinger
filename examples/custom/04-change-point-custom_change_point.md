@@ -94,7 +94,7 @@ The choices below turn the central modeling idea into concrete parameters. They 
 
 ``` r
 data(examples_changepoints)
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 
 model <- hcp_joinpoint_custom(npsi = 1)
 set_example_seed()

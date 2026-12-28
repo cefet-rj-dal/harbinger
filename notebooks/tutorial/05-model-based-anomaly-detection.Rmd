@@ -13,7 +13,7 @@ library(daltoolbox)
 library(harbinger)
 
 data(examples_anomalies)
-dataset <- examples_anomalies$simple
+dataset <- examples_anomalies$point_anomaly
 ```
 
 Configure the ARIMA-based detector and fit it to the series.

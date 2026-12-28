@@ -1,6 +1,6 @@
     if (requireNamespace("ocp", quietly = TRUE)) {
       data(examples_changepoints)
-      dataset <- examples_changepoints$simple
+      dataset <- examples_changepoints$mean_shift
 
       model <- hcp_bocpd(hazard = 100, dist = "gaussian", threshold = 0.5)
       model <- fit(model, dataset$serie)

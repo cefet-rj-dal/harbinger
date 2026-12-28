@@ -19,7 +19,7 @@ Page-Hinkley is a sequential test for persistent mean shifts. In Harbinger it is
 ``` r
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/examples/seed.R"))
 data(examples_changepoints)
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 ```
 
 ## Visualize the Raw Series

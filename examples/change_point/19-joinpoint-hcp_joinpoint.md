@@ -23,7 +23,7 @@ This is a good fit for series where the main evidence of change is a shift in sl
 ``` r
 source(url("https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/examples/seed.R"))
 data(examples_changepoints)
-dataset <- examples_changepoints$complex
+dataset <- examples_changepoints$multiregime
 ```
 
 ## Visualize the Raw Series
