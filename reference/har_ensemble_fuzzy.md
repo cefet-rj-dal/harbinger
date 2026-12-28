@@ -36,7 +36,7 @@ A `har_ensemble_fuzzy` object.
 library(daltoolbox)
 
 data(examples_changepoints)
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 
 model <- har_ensemble_fuzzy(
   hcp_scp(sw = 30),

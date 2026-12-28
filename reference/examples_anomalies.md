@@ -2,7 +2,7 @@
 
 A list of time series designed for anomaly detection tasks.
 
-- simple: simple synthetic series with isolated anomalies.
+- point_anomaly: synthetic series with an isolated point anomaly.
 
 - contextual: contextual anomalies relative to local behavior.
 
@@ -12,9 +12,9 @@ A list of time series designed for anomaly detection tasks.
 
 - sequence: repeated anomalous sequences.
 
-- tt: train-test split synthetic series.
+- train_test: train-test split synthetic series.
 
-- tt_warped: warped train-test synthetic series.
+- train_test_warped: warped train-test synthetic series.
 
 ## Usage
 
@@ -43,7 +43,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_anomalies)
 # Select a simple anomaly series
-serie <- examples_anomalies$simple
+serie <- examples_anomalies$point_anomaly
 head(serie)
 #>       serie event
 #> 1 1.0000000 FALSE

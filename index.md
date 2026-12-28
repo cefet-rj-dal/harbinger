@@ -143,7 +143,7 @@ data(examples_anomalies)
 
 # Create the default detector and run it on the series
 model <- harbinger()
-detection <- detect(model, examples_anomalies$simple$serie)
+detection <- detect(model, examples_anomalies$point_anomaly$serie)
 
 # Inspect only the detected events
 subset(detection, event == TRUE)

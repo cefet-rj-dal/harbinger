@@ -2,7 +2,7 @@
 
 A list of time series for change point experiments.
 
-- simple: simple synthetic series with one change point.
+- mean_shift: synthetic series with one level/mean shift change point.
 
 - sinusoidal: sinusoidal pattern with a regime change.
 
@@ -11,6 +11,11 @@ A list of time series for change point experiments.
 - abrupt: abrupt level shift.
 
 - volatility: variance change.
+
+- increasing_amplitude: series with increasing amplitude change points.
+
+- multiregime: multi-regime synthetic series with multiple change
+  points.
 
 ## Usage
 
@@ -39,7 +44,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_changepoints)
 # Select a simple change point series
-serie <- examples_changepoints$simple
+serie <- examples_changepoints$mean_shift
 head(serie)
 #>   serie event
 #> 1  0.00 FALSE

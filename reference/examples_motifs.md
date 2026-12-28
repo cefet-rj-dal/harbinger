@@ -3,7 +3,7 @@
 A list of time series for motif (repeated patterns) and discord (rare
 patterns) discovery.
 
-- simple: simple synthetic series with motifs.
+- synthetic_motif: synthetic periodic series with recurring motifs.
 
 - mitdb100: sample from MIT-BIH arrhythmia database (record 100).
 
@@ -36,7 +36,7 @@ doi:10.1007/978-3-031-75941-3
 ``` r
 data(examples_motifs)
 # Select a simple motif series
-serie <- examples_motifs$simple
+serie <- examples_motifs$synthetic_motif
 head(serie)
 #>       serie event
 #> 1 1.0000000 FALSE

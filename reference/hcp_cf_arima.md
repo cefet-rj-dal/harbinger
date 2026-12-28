@@ -57,7 +57,7 @@ library(daltoolbox)
 data(examples_changepoints)
 
 # Use a simple example
-dataset <- examples_changepoints$simple
+dataset <- examples_changepoints$mean_shift
 head(dataset)
 #>   serie event
 #> 1  0.00 FALSE

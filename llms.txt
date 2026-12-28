@@ -143,7 +143,7 @@ data(examples_anomalies)
 
 # Create the default detector and run it on the series
 model <- harbinger()
-detection <- detect(model, examples_anomalies$simple$serie)
+detection <- detect(model, examples_anomalies$point_anomaly$serie)
 
 # Inspect only the detected events
 subset(detection, event == TRUE)
@@ -433,16 +433,24 @@ Please report bugs, questions, and feature requests at:
   : Oil Wells Dataset – Type 7
 - [`oil_3w_Type_8`](https://cefet-rj-dal.github.io/harbinger/reference/oil_3w_Type_8.md)
   : Oil Wells Dataset – Type 8
+- [`psm`](https://cefet-rj-dal.github.io/harbinger/reference/psm.md) :
+  Pooled Server Metrics (PSM)
 - [`run_online()`](https://cefet-rj-dal.github.io/harbinger/reference/run_online.md)
   : Run an online session
+- [`smd`](https://cefet-rj-dal.github.io/harbinger/reference/smd.md) :
+  Server Machine Dataset (SMD – machine-1-1)
 - [`source_info()`](https://cefet-rj-dal.github.io/harbinger/reference/source_info.md)
   : Retrieve source metadata
 - [`step_online()`](https://cefet-rj-dal.github.io/harbinger/reference/step_online.md)
   : Step an online session once
+- [`tcpd`](https://cefet-rj-dal.github.io/harbinger/reference/tcpd.md) :
+  Turing Change Point Dataset (TCPD)
 - [`trans_sax()`](https://cefet-rj-dal.github.io/harbinger/reference/trans_sax.md)
   : SAX transformation
 - [`trans_xsax()`](https://cefet-rj-dal.github.io/harbinger/reference/trans_xsax.md)
   : XSAX transformation
+- [`tssb`](https://cefet-rj-dal.github.io/harbinger/reference/tssb.md) :
+  Time Series Segmentation Benchmark (TSSB)
 - [`ucr_ecg`](https://cefet-rj-dal.github.io/harbinger/reference/ucr_ecg.md)
   : UCR Anomaly Archive – ECG
 - [`ucr_int_bleeding`](https://cefet-rj-dal.github.io/harbinger/reference/ucr_int_bleeding.md)
