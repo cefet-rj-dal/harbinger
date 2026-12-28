@@ -10,6 +10,41 @@ library(harbinger)
 data(examples_harbinger)
 model <- harbinger()
 
+# Example: multiregime synthetic time series (level/variance shifts, trend, seasonality, anomalies)
+dataset <- examples_harbinger$multiregime
+set_example_seed()
+model <- fit(model, dataset$serie)
+detection <- detect(model, dataset$serie)
+har_plot(model, dataset$serie, detection, dataset$event)
+
+# Example: multiregime_trend_season (trend slope, amplitude/frequency shifts, contextual anomalies)
+dataset <- examples_harbinger$multiregime_trend_season
+set_example_seed()
+model <- fit(model, dataset$serie)
+detection <- detect(model, dataset$serie)
+har_plot(model, dataset$serie, detection, dataset$event)
+
+# Example: multiregime_drift_volatility (gradual drift, volatility burst, abrupt drop)
+dataset <- examples_harbinger$multiregime_drift_volatility
+set_example_seed()
+model <- fit(model, dataset$serie)
+detection <- detect(model, dataset$serie)
+har_plot(model, dataset$serie, detection, dataset$event)
+
+# Example: multiregime_motif_discord (two regimes with motifs and an injected discord)
+dataset <- examples_harbinger$multiregime_motif_discord
+set_example_seed()
+model <- fit(model, dataset$serie)
+detection <- detect(model, dataset$serie)
+har_plot(model, dataset$serie, detection, dataset$event)
+
+# Example: multiregime_multivariate (three correlated sensors with regime shift and collective anomalies)
+dataset <- examples_harbinger$multiregime_multivariate
+set_example_seed()
+model <- fit(model, dataset$serie)
+detection <- detect(model, dataset$serie)
+har_plot(model, dataset$serie, detection, dataset$event)
+
 # Example: nonstationarity time series
 dataset <- examples_harbinger$nonstationarity
 set_example_seed()

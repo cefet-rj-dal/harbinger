@@ -109,7 +109,42 @@ plot_dataset_preview(gecco_info)
 
 ![plot of chunk unnamed-chunk-3](fig/06-domain-gecco/unnamed-chunk-3-1.png)
 
+### Companion Multivariate Benchmarks (`smd` and `psm`)
+
+In addition to `gecco`, Harbinger bundles miniatures for the Server Machine Dataset (`smd`, 38 telemetry metrics) and Pooled Server Metrics (`psm`, 25 server metrics), both downloadable in full via `loadfulldata()`.
+
+
+``` r
+data(smd)
+smd_info <- show_dataset(smd, "smd")
+```
+
+```
+## Dataset: smd 
+## Number of series: 1 
+## Dataset type: univariate 
+## Signals in the first series: value 
+## Column plotted with har_plot(): value 
+## Plot preview length: 30 observations
+```
+
+``` r
+data(psm)
+psm_info <- show_dataset(psm, "psm")
+```
+
+```
+## Dataset: psm 
+## Number of series: 1 
+## Dataset type: univariate 
+## Signals in the first series: value 
+## Column plotted with har_plot(): value 
+## Plot preview length: 30 observations
+```
+
 ## References
 
 - GECCO Challenge 2018 material for water-quality event detection.
+- Su, Y., Zhao, Y., Niu, C., Liu, R., Sun, W., & Pei, D. (2019). Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network. KDD '19, 2828–2837. doi:10.1145/3292500.3330672
+- Abdulaal, A., Liu, Z., & Lancewicki, T. (2021). Practical Approach to Asynchronous Multivariate Time Series Anomaly Detection and Localization. KDD '21, 2485–2494. doi:10.1145/3447548.3467174
 - Ogasawara, E., Salles, R., Porto, F., Pacitti, E. Event Detection in Time Series. Springer, 2025. doi:10.1007/978-3-031-75941-3

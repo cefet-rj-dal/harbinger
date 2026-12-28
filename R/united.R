@@ -634,4 +634,57 @@
 #' summary(tssb[[1]]$value)
 "tssb"
 
+#' @name smd
+#' @title Server Machine Dataset (SMD – machine-1-1)
+#' @description Multivariate server-monitoring anomaly detection benchmark from
+#'     the OmniAnomaly suite (entity \code{machine-1-1}) composed of 38
+#'     synchronized telemetry metrics over 28,479 timestamps with binary anomaly
+#'     segment annotations. Pairs with \code{\link{gecco}} and \code{\link{psm}}
+#'     for multivariate anomaly detection evaluation. Labels available: Yes.
+#' @docType data
+#' @details This package ships a 30-row miniature. Use \code{loadfulldata()} to
+#'     download the complete collection from
+#'     \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}.
+#' @usage data(smd)
+#' @format A named list of 38 data frames (\code{feature_01}--\code{feature_38})
+#'     with columns \code{idx}, \code{value}, \code{event}, and \code{type}.
+#' @keywords datasets
+#' @references Su, Y., Zhao, Y., Niu, C., Liu, R., Sun, W., & Pei, D. (2019).
+#'     Robust Anomaly Detection for Multivariate Time Series through Stochastic
+#'     Recurrent Neural Network. In Proceedings of the 25th ACM SIGKDD
+#'     International Conference on Knowledge Discovery & Data Mining (KDD '19),
+#'     2828--2837. \doi{10.1145/3292500.3330672}
+#' @source \href{https://github.com/NetManAIOps/OmniAnomaly}{OmniAnomaly Repository}
+#' @examples
+#' data(smd)
+#' summary(smd[[1]]$value)
+"smd"
+
+#' @name psm
+#' @title Pooled Server Metrics (PSM)
+#' @description Multivariate server-monitoring anomaly detection benchmark
+#'     collected internally at eBay across 25 synchronized server metrics over
+#'     87,841 test timestamps with binary anomaly labels. Pairs with
+#'     \code{\link{gecco}} and \code{\link{smd}} for multivariate anomaly
+#'     detection evaluation. Labels available: Yes.
+#' @docType data
+#' @details This package ships a 30-row miniature. Use \code{loadfulldata()} to
+#'     download the complete collection from
+#'     \href{https://github.com/cefet-rj-dal/united}{cefet-rj-dal/united}.
+#' @usage data(psm)
+#' @format A named list of 25 data frames (\code{feature_0}--\code{feature_24})
+#'     with columns \code{idx}, \code{value}, \code{event}, and \code{type}.
+#' @keywords datasets
+#' @references Abdulaal, A., Liu, Z., & Lancewicki, T. (2021). Practical
+#'     Approach to Asynchronous Multivariate Time Series Anomaly Detection and
+#'     Localization. In Proceedings of the 27th ACM SIGKDD Conference on
+#'     Knowledge Discovery & Data Mining (KDD '21), 2485--2494.
+#'     \doi{10.1145/3447548.3467174}
+#' @source \href{https://github.com/eBay/RANSynCoders}{RANSynCoders Repository}
+#' @examples
+#' data(psm)
+#' summary(psm[[1]]$value)
+"psm"
+
+
 

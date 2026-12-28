@@ -1,6 +1,11 @@
 #' Time series for event detection
 #' @description A list of time series for demonstrating event detection tasks.
 #' \itemize{
+#' \item multiregime: four-regime synthetic series with level/variance shifts, trend, seasonality, and point anomalies.
+#' \item multiregime_trend_season: multi-regime synthetic series with trend slope, amplitude, and frequency shifts plus contextual anomalies.
+#' \item multiregime_drift_volatility: multi-regime synthetic series with gradual drift, volatility burst, abrupt drop, and extreme outlier.
+#' \item multiregime_motif_discord: two-regime synthetic series with repeating motifs and an injected discord.
+#' \item multiregime_multivariate: three-channel (\code{serie}, \code{x}, \code{z}) synthetic series with correlation break and collective anomalies.
 #' \item nonstationarity: synthetic nonstationary time series.
 #' \item global_temperature_yearly: yearly global temperature.
 #' \item global_temperature_monthly: monthly global temperature.

@@ -43,3 +43,8 @@ gecco <- loadfulldata(gecco)
 gecco_info <- show_dataset(gecco, "gecco")
 
 plot_dataset_preview(gecco_info)
+
+data(smd)
+smd_info <- show_dataset(smd, "smd")
+data(psm)
+psm_info <- show_dataset(psm, "psm")
